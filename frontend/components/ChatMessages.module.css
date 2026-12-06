@@ -1,0 +1,254 @@
+.messages {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.message {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin-bottom: 28px;
+}
+
+.messageAvatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.userMessage .messageAvatar {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.assistantMessage .messageAvatar {
+    background: #e8efff;
+    color: #2563eb;
+}
+
+.messageContent {
+    flex: 1;
+    min-width: 0;
+    padding-top: 4px;
+}
+
+.messageContent>strong {
+    color: #172033;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.messageText {
+    margin-top: 8px;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.messageText p {
+    margin: 0 0 12px;
+}
+
+.messageText p:last-child {
+    margin-bottom: 0;
+}
+
+.messageText h1,
+.messageText h2,
+.messageText h3,
+.messageText h4 {
+    margin: 18px 0 9px;
+    color: #172033;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.messageText h1 {
+    font-size: 20px;
+}
+
+.messageText h2 {
+    font-size: 18px;
+}
+
+.messageText h3 {
+    font-size: 16px;
+}
+
+.messageText h4 {
+    font-size: 14px;
+}
+
+.messageText ul,
+.messageText ol {
+    margin: 8px 0 14px;
+    padding-left: 24px;
+}
+
+.messageText li {
+    margin-bottom: 7px;
+    padding-left: 3px;
+}
+
+.messageText li::marker {
+    color: #2563eb;
+}
+
+.messageText strong {
+    color: #1e293b;
+    font-weight: 700;
+}
+
+.messageText em {
+    color: #475569;
+}
+
+.messageText blockquote {
+    margin: 12px 0;
+    padding: 10px 14px;
+    border-left: 3px solid #2563eb;
+    border-radius: 0 8px 8px 0;
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.messageText code {
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: #f1f5f9;
+    color: #2563eb;
+    font-size: 13px;
+}
+
+.messageText pre {
+    margin: 12px 0;
+    padding: 14px;
+    overflow-x: auto;
+    border-radius: 9px;
+    background: #172033;
+    color: #f8fafc;
+}
+
+.messageText pre code {
+    padding: 0;
+    background: transparent;
+    color: inherit;
+}
+
+.messageText table {
+    width: 100%;
+    margin: 12px 0;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.messageText th,
+.messageText td {
+    padding: 10px;
+    border: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+.messageText th {
+    background: #f1f5f9;
+    color: #172033;
+    font-weight: 700;
+}
+
+.messageText hr {
+    margin: 16px 0;
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+}
+
+.sources {
+    margin-top: 14px;
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.messageContent .sourcesTitle {
+    display: block;
+    margin-bottom: 10px;
+    color: #2563eb;
+    font-size: 13px;
+}
+
+.sourceItem {
+    border-top: 1px solid #e5e7eb;
+}
+
+.sourceButton {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+}
+
+.sourceName {
+    color: #172033;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.sourcePage {
+    color: #64748b;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.sourceArrow {
+    margin-left: auto;
+    color: #64748b;
+    font-size: 10px;
+}
+
+.sourceButton:hover .sourceName {
+    color: #2563eb;
+}
+
+.sourceExcerpt {
+    padding: 4px 10px 13px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .message {
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .messageAvatar {
+        width: 32px;
+        height: 32px;
+    }
+
+    .messageText {
+        font-size: 13px;
+    }
+
+    .messageText table {
+        display: block;
+        overflow-x: auto;
+    }
+}

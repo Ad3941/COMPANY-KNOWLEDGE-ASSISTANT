@@ -1,0 +1,119 @@
+.welcome {
+    width: 100%;
+    max-width: 760px;
+    margin: 45px auto 20px;
+    text-align: center;
+    padding: 0 10px;
+}
+
+.welcomeIcon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 18px;
+    border-radius: 19px;
+    background: linear-gradient(135deg, #e8efff, #e0f7fa);
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 31px;
+    box-shadow: 0 5px 18px rgba(37, 99, 235, 0.08);
+}
+
+.welcomeLabel {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: #2563eb;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.welcome h2 {
+    font-size: 27px;
+    font-weight: 750;
+    color: #172033;
+    letter-spacing: -0.7px;
+}
+
+.welcomeDescription {
+    max-width: 510px;
+    margin: 12px auto 35px;
+    color: #788295;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.suggestions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    text-align: left;
+}
+
+.suggestionCard {
+    padding: 21px 18px;
+    border: 1px solid #e6e9f0;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.suggestionCard:hover {
+    border-color: #b9ccff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.07);
+}
+
+.suggestionIcon {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 15px;
+    border-radius: 11px;
+    background: #eff6ff;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.suggestionCard strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #172033;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.suggestionCard p {
+    color: #788295;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+    .suggestions {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        margin-top: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .welcome h2 {
+        font-size: 21px;
+    }
+
+    .welcomeDescription {
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .suggestionCard {
+        padding: 17px;
+    }
+}
