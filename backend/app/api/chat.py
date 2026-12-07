@@ -128,13 +128,11 @@ def chat(
             conversation_history,
         )
 
-        # Retrieve chunks with similarity diagnostics
         retrieval_diagnostics = retrieve_relevant_chunks(
             db,
             retrieval_query,
         )
 
-        # Only accepted chunks are used as LLM evidence
         retrieved_chunks = [
             chunk
             for chunk in retrieval_diagnostics
@@ -153,7 +151,6 @@ def chat(
             else NOT_FOUND_MESSAGE
         )
 
-        # Sources used for the answer
         sources = [
             {
                 "chunk_id": chunk["chunk_id"],

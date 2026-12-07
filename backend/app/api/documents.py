@@ -57,10 +57,8 @@ async def upload_document(
                 detail="File size exceeds the 10 MB limit."
             )
 
-        # Calculate SHA-256 hash of uploaded file.
         file_hash = hashlib.sha256(content).hexdigest()
 
-        # Check existing documents for identical file content.
         existing_documents = repository.get_documents(db)
 
         for existing_document in existing_documents:
