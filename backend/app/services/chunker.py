@@ -1,7 +1,7 @@
 import tiktoken
 
-CHUNK_SIZE = 500
-CHUNK_OVERLAP = 50
+CHUNK_SIZE = 100
+CHUNK_OVERLAP = 20
 
 encoding = tiktoken.get_encoding("cl100k_base")
 
@@ -9,8 +9,8 @@ encoding = tiktoken.get_encoding("cl100k_base")
 def chunk_text(text: str) -> list[str]:
     """
     Split text into token-based chunks.
-    Each chunk contains up to 500 tokens,
-    with 50 tokens overlapping between chunks.
+    Each chunk contains up to 100 tokens,
+    with 20 tokens overlapping between chunks.
     """
     if not text or not text.strip():
         return []

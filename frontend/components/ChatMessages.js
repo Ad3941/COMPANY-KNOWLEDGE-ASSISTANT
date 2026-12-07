@@ -1,9 +1,6 @@
-
-"use client";
+﻿"use client";
 
 import { useState } from "react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import styles from "./ChatMessages.module.css";
 
 function SourceItem({ source }) {
@@ -77,17 +74,11 @@ export default function ChatMessages({ messages }) {
                                 {isUser ? "You" : "Assistant"}
                             </strong>
 
-                            <div className={styles.messageText}>
-                                <ReactMarkdown
-                                    remarkPlugins={[remarkGfm]}
-                                    components={{
-                                        a: ({ children }) => (
-                                            <span>{children}</span>
-                                        ),
-                                    }}
-                                >
-                                    {message.content || ""}
-                                </ReactMarkdown>
+                            <div
+                                className={styles.messageText}
+                                style={{ whiteSpace: "pre-wrap" }}
+                            >
+                                {message.content || ""}
                             </div>
 
                             {!isUser && uniqueSources.length > 0 && (

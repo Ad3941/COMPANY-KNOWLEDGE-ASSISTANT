@@ -1,5 +1,4 @@
-
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import styles from "./page.module.css";
@@ -31,7 +30,6 @@ export default function Home() {
 
   const [isLoading, setIsLoading] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
 
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -203,32 +201,6 @@ export default function Home() {
     event.target.value = "";
   }
 
-  function handleDragOver(event) {
-    event.preventDefault();
-
-    if (!isUploading) {
-      setIsDragging(true);
-    }
-  }
-
-  function handleDragLeave(event) {
-    event.preventDefault();
-    setIsDragging(false);
-  }
-
-  function handleDrop(event) {
-    event.preventDefault();
-    setIsDragging(false);
-
-    if (isUploading) return;
-
-    const file = event.dataTransfer.files?.[0];
-
-    if (file) {
-      handleUpload(file);
-    }
-  }
-
   function getFileType(filename = "") {
     const extension = filename.split(".").pop().toLowerCase();
 
@@ -239,8 +211,6 @@ export default function Home() {
     return "FILE";
   }
 
-  // Enter sends the question.
-  // Shift + Enter creates a new line.
   function handleQuestionKeyDown(event) {
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
@@ -342,7 +312,6 @@ export default function Home() {
 
         <div className={styles.chatArea}>
           {/* CHAT VIEW */}
-
           {activeView === "chat" && (
             <>
               {messages.length === 0 ? (
@@ -354,10 +323,8 @@ export default function Home() {
           )}
 
           {/* DOCUMENTS VIEW */}
-
           {activeView === "documents" && (
             <div className={styles.documentPanel}>
-
               <div className={styles.documentIntro}>
                 <h2>Your Documents</h2>
                 <p>
@@ -365,8 +332,6 @@ export default function Home() {
                   documents in one place.
                 </p>
               </div>
-
-              {/* Document Statistics */}
 
               <div className={styles.documentStats}>
                 <div className={styles.statCard}>
@@ -380,28 +345,15 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Upload Area */}
-
-              <label
-                className={`${styles.uploadZone} ${isDragging ? styles.uploadZoneActive : ""
-                  }`}
-                onDragOver={handleDragOver}
-                onDragLeave={handleDragLeave}
-                onDrop={handleDrop}
-              >
-                <div className={styles.uploadIcon}>
-                  ↑
-                </div>
-
+              {/* Standard File Upload */}
+              <label className={styles.uploadZone}>
                 <strong>
                   {isUploading
                     ? "Uploading document..."
-                    : "Drag and drop your document here"}
+                    : "Choose a document to upload"}
                 </strong>
 
-                <p>
-                  Or click to browse files · PDF, DOCX and TXT
-                </p>
+                <p>Supported formats: PDF, DOCX and TXT (Max 10 MB)</p>
 
                 <input
                   type="file"
@@ -411,8 +363,6 @@ export default function Home() {
                   disabled={isUploading}
                 />
               </label>
-
-              {/* Document List */}
 
               <h3 className={styles.documentListTitle}>
                 Uploaded Documents
@@ -473,7 +423,6 @@ export default function Home() {
           )}
 
           {/* CHAT HISTORY VIEW */}
-
           {activeView === "history" && (
             <div
               style={{
@@ -534,7 +483,7 @@ export default function Home() {
                         <strong style={{ color: "#172033" }}>
                           {conversation.title ||
                             conversation.name ||
-                            `Conversation ${id}`}
+                            Conversation}
                         </strong>
 
                         <p
@@ -564,7 +513,6 @@ export default function Home() {
           )}
 
           {/* LOADING, NOTICE AND ERROR MESSAGES */}
-
           {isLoading && activeView === "chat" && (
             <p role="status">
               Assistant is thinking...
@@ -598,7 +546,6 @@ export default function Home() {
         </div>
 
         {/* CHAT COMPOSER */}
-
         {activeView === "chat" && (
           <div className={styles.composerWrapper}>
             <form
