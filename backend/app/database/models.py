@@ -1,91 +1,100 @@
-
-from datetime import datetime
-
-from sqlalchemy import (
-    Column,
-    Integer,
-    String,
-    Text,
-    DateTime,
-    ForeignKey,
-)
-from sqlalchemy.orm import relationship
-
-from app.database.connection import Base
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from typing import Optional
+import sqlite3
 
 
-class Document(Base):
-    __tablename__ = "documents"
-
-    id = Column(Integer, primary_key=True, index=True)
-    filename = Column(String(255), nullable=False)
-    file_path = Column(String(500), nullable=False)
-    file_type = Column(String(50), nullable=False)
-    file_size = Column(Integer, nullable=False)
-    status = Column(String(50), default="uploaded")
-    created_at = Column(DateTime, default=datetime.utcnow)
-
-    chunks = relationship(
-        "DocumentChunk",
-        back_populates="document",
-        cascade="all, delete-orphan"
-    )
+def _parse_datetime(value: Optional[str | datetime]) -> Optional[datetime]:
+    if value is None or isinstance(value, datetime):
+        return value
+    return datetime.fromisoformat(value)
 
 
-class DocumentChunk(Base):
-    __tablename__ = "document_chunks"
+@dataclass
+class Document:
+    id: Optional[int] = None
+    filename: str = ""
+    file_path: str = ""
+    file_type: str = ""
+    file_size: int = 0
+    status: str = "uploaded"
+    created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
 
-    id = Column(Integer, primary_key=True, index=True)
-    document_id = Column(
-        Integer,
-        ForeignKey("documents.id"),
-        nullable=False
-    )
-    chunk_index = Column(Integer, nullable=False)
-    content = Column(Text, nullable=False)
-    page_number = Column(Integer, nullable=True)
-    faiss_id = Column(Integer, nullable=True)
-
-    document = relationship(
-        "Document",
-        back_populates="chunks"
-    )
-
-
-class Conversation(Base):
-    __tablename__ = "conversations"
-
-    id = Column(Integer, primary_key=True, index=True)
-    title = Column(String(255), nullable=True)
-    created_at = Column(DateTime, default=datetime.utcnow)
-    updated_at = Column(
-        DateTime,
-        default=datetime.utcnow,
-        onupdate=datetime.utcnow
-    )
-
-    messages = relationship(
-        "Message",
-        back_populates="conversation",
-        cascade="all, delete-orphan"
-    )
+    @classmethod
+    def from_row(cls, row: Optional[sqlite3.Row]) -> Optional["Document"]:
+        if row is None:
+            return None
+        return cls(
+            id=row["id"],
+            filename=row["filename"],
+            file_path=row["file_path"],
+            file_type=row["file_type"],
+            file_size=row["file_size"],
+            status=row["status"],
+            created_at=_parse_datetime(row["created_at"]),
+        )
 
 
-class Message(Base):
-    __tablename__ = "messages"
+@dataclass
+class DocumentChunk:
+    id: Optional[int] = None
+    document_id: int = 0
+    chunk_index: int = 0
+    content: str = ""
+    page_number: Optional[int] = None
+    faiss_id: Optional[int] = None
 
-    id = Column(Integer, primary_key=True, index=True)
-    conversation_id = Column(
-        Integer,
-        ForeignKey("conversations.id"),
-        nullable=False
-    )
-    role = Column(String(50), nullable=False)
-    content = Column(Text, nullable=False)
-    sources = Column(Text, nullable=True)
-    created_at = Column(DateTime, default=datetime.utcnow)
+    @classmethod
+    def from_row(cls, row: Optional[sqlite3.Row]) -> Optional["DocumentChunk"]:
+        if row is None:
+            return None
+        return cls(
+            id=row["id"],
+            document_id=row["document_id"],
+            chunk_index=row["chunk_index"],
+            content=row["content"],
+            page_number=row["page_number"],
+            faiss_id=row["faiss_id"],
+        )
 
-    conversation = relationship(
-        "Conversation",
-        back_populates="messages"
-    )
+
+@dataclass
+class Conversation:
+    id: Optional[int] = None
+    title: Optional[str] = None
+    created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
+    updated_at: datetime = field(default_factory=lambda: datetime.now(UTC))
+
+    @classmethod
+    def from_row(cls, row: Optional[sqlite3.Row]) -> Optional["Conversation"]:
+        if row is None:
+            return None
+        return cls(
+            id=row["id"],
+            title=row["title"],
+            created_at=_parse_datetime(row["created_at"]),
+            updated_at=_parse_datetime(row["updated_at"]),
+        )
+
+
+@dataclass
+class Message:
+    id: Optional[int] = None
+    conversation_id: int = 0
+    role: str = ""
+    content: str = ""
+    sources: Optional[str] = None
+    created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
+
+    @classmethod
+    def from_row(cls, row: Optional[sqlite3.Row]) -> Optional["Message"]:
+        if row is None:
+            return None
+        return cls(
+            id=row["id"],
+            conversation_id=row["conversation_id"],
+            role=row["role"],
+            content=row["content"],
+            sources=row["sources"],
+            created_at=_parse_datetime(row["created_at"]),
+        )

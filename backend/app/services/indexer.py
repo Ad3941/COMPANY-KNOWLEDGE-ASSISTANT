@@ -1,13 +1,13 @@
-
-from sqlalchemy.orm import Session
+import sqlite3
 
 from app.database.models import Document
+from app.database.repository import update_chunks_faiss_and_document_status
 from app.services.embeddings import generate_embeddings
 from app.services.vector_store import add_vectors, remove_vectors
 
 
 def index_document_chunks(
-    db: Session,
+    db: sqlite3.Connection,
     document: Document,
     chunks: list,
 ) -> int:
@@ -31,11 +31,12 @@ def index_document_chunks(
         add_vectors(embeddings, vector_ids)
         vectors_added = True
 
-        for chunk in chunks:
-            chunk.faiss_id = chunk.id
-
-        document.status = "indexed"
-        db.commit()
+        update_chunks_faiss_and_document_status(
+            db=db,
+            document=document,
+            chunks=chunks,
+            status="indexed",
+        )
 
         return len(chunks)
 

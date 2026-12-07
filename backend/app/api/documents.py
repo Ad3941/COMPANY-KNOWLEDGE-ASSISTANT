@@ -4,7 +4,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
-from sqlalchemy.orm import Session
+import sqlite3
 
 from app.database.connection import get_db
 from app.database import repository
@@ -27,7 +27,7 @@ MAX_FILE_SIZE = 10 * 1024 * 1024
 @router.post("/upload")
 async def upload_document(
     file: UploadFile = File(...),
-    db: Session = Depends(get_db)
+    db: sqlite3.Connection = Depends(get_db)
 ):
     original_filename = Path(file.filename or "").name
     file_extension = Path(original_filename).suffix.lower()
@@ -174,7 +174,7 @@ async def upload_document(
 
 
 @router.get("")
-def list_documents(db: Session = Depends(get_db)):
+def list_documents(db: sqlite3.Connection = Depends(get_db)):
     documents = repository.get_documents(db)
 
     return [
@@ -193,7 +193,7 @@ def list_documents(db: Session = Depends(get_db)):
 @router.delete("/{document_id}")
 def delete_document(
     document_id: int,
-    db: Session = Depends(get_db)
+    db: sqlite3.Connection = Depends(get_db)
 ):
     document = repository.get_document(db, document_id)
 
@@ -272,7 +272,7 @@ def delete_document(
 @router.get("/{document_id}")
 def get_document(
     document_id: int,
-    db: Session = Depends(get_db)
+    db: sqlite3.Connection = Depends(get_db)
 ):
     document = repository.get_document(db, document_id)
 

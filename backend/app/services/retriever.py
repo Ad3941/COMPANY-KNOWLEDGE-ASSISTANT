@@ -1,7 +1,6 @@
+import sqlite3
 
-from sqlalchemy.orm import Session
-
-from app.database.models import Document, DocumentChunk
+from app.database.repository import get_chunk_by_id, get_document
 from app.services.embeddings import generate_query_embedding
 from app.services.vector_store import search_vectors
 
@@ -11,7 +10,7 @@ SIMILARITY_THRESHOLD = 0.40
 
 
 def retrieve_relevant_chunks(
-    db: Session,
+    db: sqlite3.Connection,
     question: str,
     top_k: int = TOP_K,
     threshold: float = SIMILARITY_THRESHOLD,
@@ -39,20 +38,12 @@ def retrieve_relevant_chunks(
     for match in matches:
         passed_threshold = match["score"] >= threshold
 
-        chunk = (
-            db.query(DocumentChunk)
-            .filter(DocumentChunk.id == match["faiss_id"])
-            .first()
-        )
+        chunk = get_chunk_by_id(db, match["faiss_id"])
 
         if not chunk:
             continue
 
-        document = (
-            db.query(Document)
-            .filter(Document.id == chunk.document_id)
-            .first()
-        )
+        document = get_document(db, chunk.document_id)
 
         if not document or document.status != "indexed":
             continue

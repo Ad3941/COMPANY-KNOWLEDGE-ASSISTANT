@@ -1,13 +1,9 @@
-
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.database.connection import engine, Base
-from app.database import models
+from app.database.connection import init_db
 from app.api.documents import router as documents_router
 from app.api.chat import router as chat_router
 from app.api.conversations import router as conversations_router
-
-
 
 
 app = FastAPI(
@@ -16,7 +12,7 @@ app = FastAPI(
     version="1.0.0"
 )
 
-Base.metadata.create_all(bind=engine)
+init_db()
 
 # CORS configuration for Next.js frontend
 app.add_middleware(
@@ -35,8 +31,7 @@ def health_check():
         "message": "Company Knowledge Chatbot API is working."
     }
 
+
 app.include_router(documents_router)
-
 app.include_router(chat_router)
-
 app.include_router(conversations_router)

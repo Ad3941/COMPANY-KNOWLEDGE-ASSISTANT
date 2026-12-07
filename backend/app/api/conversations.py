@@ -2,7 +2,7 @@
 import json
 
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.orm import Session
+import sqlite3
 
 from app.database.connection import get_db
 from app.database import repository
@@ -15,7 +15,7 @@ router = APIRouter(
 
 
 @router.get("")
-def list_conversations(db: Session = Depends(get_db)):
+def list_conversations(db: sqlite3.Connection = Depends(get_db)):
     conversations = repository.get_conversations(db)
 
     return [
@@ -32,7 +32,7 @@ def list_conversations(db: Session = Depends(get_db)):
 @router.get("/{conversation_id}")
 def get_conversation(
     conversation_id: int,
-    db: Session = Depends(get_db)
+    db: sqlite3.Connection = Depends(get_db)
 ):
     conversation = repository.get_conversation(
         db, conversation_id
@@ -73,7 +73,7 @@ def get_conversation(
 @router.delete("/{conversation_id}")
 def delete_conversation(
     conversation_id: int,
-    db: Session = Depends(get_db)
+    db: sqlite3.Connection = Depends(get_db)
 ):
     deleted = repository.delete_conversation(
         db, conversation_id

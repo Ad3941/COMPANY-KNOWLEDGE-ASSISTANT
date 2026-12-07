@@ -3,7 +3,7 @@ import json
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
-from sqlalchemy.orm import Session
+import sqlite3
 
 from app.database.connection import get_db
 from app.database import repository
@@ -72,7 +72,7 @@ def build_retrieval_query(
 @router.post("")
 def chat(
     request: ChatRequest,
-    db: Session = Depends(get_db),
+    db: sqlite3.Connection = Depends(get_db),
 ):
 
     question = request.question.strip()

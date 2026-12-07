@@ -6,19 +6,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
 
 os.environ.setdefault("GROQ_API_KEY", "test_dummy_key")
 
 from app.main import app
-from app.database.models import Base
-from app.database.connection import get_db
+from app.database.connection import get_connection, get_db, init_db
 import app.services.vector_store as vector_store
-
-TEST_DATABASE_URL = "sqlite:///./test_company_knowledge.db"
-engine = create_engine(TEST_DATABASE_URL, connect_args={"check_same_thread": False})
-TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 
 @pytest.fixture(scope="function")
@@ -30,13 +23,14 @@ def db_session(tmp_path, monkeypatch):
     if hasattr(vector_store, "_index"):
         monkeypatch.setattr(vector_store, "_index", None)
 
-    Base.metadata.create_all(bind=engine)
-    session = TestingSessionLocal()
+    # Isolate SQLite database per test inside pytest's tmp_path
+    test_db_path = tmp_path / "test_company_knowledge.db"
+    init_db(test_db_path)
+    conn = get_connection(test_db_path)
     try:
-        yield session
+        yield conn
     finally:
-        session.close()
-        Base.metadata.drop_all(bind=engine)
+        conn.close()
 
 
 @pytest.fixture(scope="function")

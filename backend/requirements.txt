@@ -1,4 +1,3 @@
-
 fastapi
 uvicorn[standard]
 python-multipart
@@ -8,6 +7,5 @@ pymupdf
 python-docx
 pydantic
 python-dotenv
-sqlalchemy
 tiktoken
 sentence-transformers
