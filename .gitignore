@@ -11,3 +11,9 @@ backend/*.db
 storage/vector_index/*.faiss
 storage/uploads/*
 !storage/uploads/.gitkeep
+
+# Local runtime database, vector index, and uploaded documents
+backend/*.db
+storage/vector_index/*.faiss
+storage/uploads/*
+!storage/uploads/.gitkeep
