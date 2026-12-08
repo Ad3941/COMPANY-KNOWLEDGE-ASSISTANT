@@ -1,5 +1,4 @@
 import sqlite3
-
 from app.database.repository import get_chunk_by_id, get_document
 from app.services.embeddings import generate_query_embedding
 from app.services.vector_store import search_vectors

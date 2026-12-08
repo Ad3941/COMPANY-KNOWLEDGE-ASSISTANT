@@ -1,6 +1,5 @@
 
 import json
-
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 import sqlite3
@@ -16,7 +15,8 @@ from app.services.prompt_builder import (
 from app.services.llm_service import generate_answer
 
 
-router = APIRouter(prefix="/api/chat", tags=["Chat"])
+router = APIRouter(prefix="/api/chat",
+                   tags=["Chat"])
 
 
 class ChatRequest(BaseModel):
@@ -24,28 +24,25 @@ class ChatRequest(BaseModel):
     conversation_id: int | None = None
 
 
+
 def build_retrieval_query(
     question: str,
     conversation_history: list[dict],
 ) -> str:
 
-    question_words = question.strip().lower().split()
+    normalized_question = question.strip().lower()
 
     follow_up_starters = (
         "what about",
         "how about",
         "and ",
-        "what is",
-        "how many",
-        "how much",
         "tell me more",
         "explain that",
         "what else",
     )
 
-    is_follow_up = (
-        len(question_words) <= 8
-        or question.strip().lower().startswith(follow_up_starters)
+    is_follow_up = normalized_question.startswith(
+        follow_up_starters
     )
 
     if not is_follow_up:
@@ -67,7 +64,6 @@ def build_retrieval_query(
         f"Previous user question: {previous_question}\n"
         f"Current follow-up question: {question}"
     )
-
 
 @router.post("")
 def chat(
@@ -177,8 +173,7 @@ def chat(
             "question": question,
             "answer": answer,
             "sources": sources,
-
-            # All retrieved chunks, including rejected chunks
+            
             "retrieval_diagnostics": [
                 {
                     "chunk_id": chunk["chunk_id"],

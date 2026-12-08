@@ -41,6 +41,7 @@ async def upload_document(
     stored_filename = f"{uuid4().hex}{file_extension}"
     file_path = UPLOAD_DIR / stored_filename
     document = None
+    indexing_failed = False
 
     try:
         content = await file.read(MAX_FILE_SIZE + 1)
@@ -126,11 +127,24 @@ async def upload_document(
 
         chunks = repository.create_chunks(db, chunks_data)
 
-        total_indexed = index_document_chunks(
-            db,
-            document,
-            chunks
-        )
+        try:
+            total_indexed = index_document_chunks(
+                db,
+                document,
+                chunks
+            )
+
+        except Exception as exc:
+            indexing_failed = True
+
+            raise HTTPException(
+                status_code=500,
+                detail=(
+                    f"Document uploaded successfully, but indexing failed. "
+                    f"Document ID: {document.id}. "
+                    "The document remains saved with status 'uploaded'."
+                )
+            ) from exc
 
         return {
             "message": "Document uploaded and indexed successfully.",
@@ -148,19 +162,22 @@ async def upload_document(
     except HTTPException:
         db.rollback()
 
-        if document:
-            repository.delete_document(db, document.id)
+        if not indexing_failed:
+            if document:
+                repository.delete_document(db, document.id)
 
-        file_path.unlink(missing_ok=True)
+            file_path.unlink(missing_ok=True)
+
         raise
 
     except Exception as exc:
         db.rollback()
 
-        if document:
-            repository.delete_document(db, document.id)
+        if not indexing_failed:
+            if document:
+                repository.delete_document(db, document.id)
 
-        file_path.unlink(missing_ok=True)
+            file_path.unlink(missing_ok=True)
 
         raise HTTPException(
             status_code=500,
