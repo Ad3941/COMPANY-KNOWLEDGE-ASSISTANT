@@ -1,7 +1,0 @@
-﻿IT SECURITY STANDARD OPERATING PROCEDURE (SOP-IT-04)
-
-1. Lost or Damaged Company Hardware
-If a company-issued laptop, phone, or access badge is lost, stolen, or damaged, the employee must notify the IT Helpdesk (security@company.internal) within 4 hours of discovering the incident so remote device wipe and credential revocation can be executed immediately.
-
-2. Remote Access & Incident Notification
-Employees working remotely during medical emergencies or approved work-from-home days must connect exclusively through the corporate VPN. Any suspected phishing email or unauthorized login alert must be reported immediately to IT Security without forwarding attachments.
