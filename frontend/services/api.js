@@ -2,7 +2,6 @@
 const API_BASE_URL =
     process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 
-// Common API request handler
 async function request(endpoint, options = {}) {
     const response = await fetch(`${API_BASE_URL}${endpoint}`, options);
 
@@ -26,7 +25,7 @@ async function request(endpoint, options = {}) {
     return data;
 }
 
-// Chat API
+
 export async function sendChatMessage(question, conversationId = null) {
     return request("/api/chat", {
         method: "POST",
@@ -40,7 +39,6 @@ export async function sendChatMessage(question, conversationId = null) {
     });
 }
 
-// Conversation APIs
 export async function getConversations() {
     return request("/api/conversations");
 }
@@ -55,7 +53,6 @@ export async function deleteConversation(conversationId) {
     });
 }
 
-// Document APIs
 export async function getDocuments() {
     return request("/api/documents");
 }

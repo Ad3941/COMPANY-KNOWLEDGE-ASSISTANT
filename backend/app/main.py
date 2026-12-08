@@ -14,7 +14,6 @@ app = FastAPI(
 
 init_db()
 
-# CORS configuration for Next.js frontend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000"],
