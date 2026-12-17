@@ -1,0 +1,57 @@
+NEXORA TECHNOLOGIES — EMPLOYEE HANDBOOK Document version: 1.0 Document
+purpose: Fictional source material for RAG evaluation practice. All
+company details in this document are fictional.
+
+1.  Standard working hours The standard office schedule is 9:00 a.m. to
+    5:30 p.m., Monday through Friday. Employees have a 60-minute lunch
+    break, normally taken between 12:30 p.m. and 2:00 p.m. Employees
+    should coordinate their lunch timing with their team so that
+    customer support and other essential work remain covered.
+
+2.  Attendance and punctuality Employees are expected to be ready to
+    begin work at 9:00 a.m. If an employee expects to arrive late, they
+    should notify their manager as soon as reasonably possible and
+    record the reason in the attendance system. Repeated lateness is
+    reviewed by the employee’s manager and Operations and
+    Administration. This handbook does not define a fixed number of late
+    arrivals that automatically leads to disciplinary action.
+
+3.  Annual leave Full-time employees receive 20 working days of annual
+    leave for each completed year of service. Annual leave should be
+    requested through the company’s leave portal at least five working
+    days before the intended start date whenever possible. A manager
+    reviews requests based on team coverage and business needs. Approval
+    is required before an employee treats a request as confirmed.
+
+4.  Sick leave Employees who are unable to work because of illness
+    should inform their manager as early as possible on the first day of
+    absence. The employee should also update the attendance system. This
+    handbook does not specify a yearly sick-leave allowance or a medical
+    certificate threshold. Employees should contact Operations and
+    Administration for clarification of individual circumstances.
+
+5.  Remote work Remote work is not automatic. An employee may request a
+    remote-work day from their manager. The manager considers the
+    employee’s responsibilities, team coverage, and current business
+    needs. A remote-work request is approved only after the manager
+    confirms it. This handbook does not promise a fixed number of
+    remote-work days per month.
+
+6.  Workplace conduct and information handling Employees should
+    communicate respectfully, protect company and customer information,
+    and use approved company systems for work records. Passwords and API
+    keys must not be shared in messages or stored in public
+    repositories. Suspected accidental disclosure of confidential
+    information should be reported promptly to the employee’s manager
+    and the appropriate internal support contact.
+
+7.  Equipment Company-issued laptops and accessories are provided
+    according to job requirements and availability. Employees should
+    take reasonable care of assigned equipment and report faults to
+    Operations and Administration. This handbook does not specify a cash
+    equipment allowance or a personal-device reimbursement amount.
+
+8.  Information not specified This handbook does not state employee
+    salary ranges, bonus amounts, the exact annual sick-leave allowance,
+    or a guaranteed remote-work quota. Those details must not be guessed
+    or invented.

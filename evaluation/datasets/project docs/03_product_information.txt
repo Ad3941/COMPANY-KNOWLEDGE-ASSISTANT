@@ -1,0 +1,60 @@
+NEXORA TECHNOLOGIES — PRODUCT INFORMATION Document version: 1.0 Document
+purpose: Fictional source material for RAG evaluation practice. All
+company details in this document are fictional.
+
+1.  Product portfolio Nexora offers two fictional software products:
+    FlowDesk and InsightBoard. Both products are subscription services
+    designed for small and medium-sized organizations. Product
+    availability and features described here are part of this training
+    dataset only.
+
+2.  FlowDesk FlowDesk is a workflow management product. It helps teams
+    create task lists, assign work to team members, set due dates, and
+    track approval steps. The Basic plan supports up to 10 users and
+    costs PKR 4,000 per month. The Professional plan supports up to 30
+    users and costs PKR 9,000 per month.
+
+FlowDesk Basic includes task lists, task assignments, and due-date
+reminders. FlowDesk Professional includes all Basic features plus
+approval workflows and downloadable activity reports. Both plans include
+standard email support during business hours.
+
+3.  InsightBoard InsightBoard is a reporting dashboard product. It
+    allows users to view charts, monitor selected business indicators,
+    and export dashboard summaries as PDF files. The Starter plan
+    supports up to 5 users and costs PKR 3,500 per month. The Team plan
+    supports up to 20 users and costs PKR 7,500 per month.
+
+InsightBoard Starter includes standard dashboard templates and PDF
+exports. InsightBoard Team includes all Starter features plus shared
+dashboards and scheduled weekly summary emails.
+
+4.  Product comparison FlowDesk focuses on organizing and tracking work.
+    InsightBoard focuses on displaying and sharing business information.
+    A customer that needs approval workflows should consider FlowDesk
+    Professional. A customer that needs shared dashboards should
+    consider InsightBoard Team.
+
+The user limits and monthly prices in this document are separate for
+each product plan. Do not combine the user limits of one product with
+the prices of another product.
+
+5.  Subscription and billing notes All listed prices are in Pakistani
+    rupees (PKR) per month. The listed prices do not specify taxes,
+    discounts, setup charges, or annual billing rates. A customer should
+    request a written quotation from Sales and Partnerships for a
+    complete price. Subscriptions are billed monthly under the plans
+    described in this document.
+
+6.  Support boundaries Standard email support is available during
+    business hours for both FlowDesk plans. This product document does
+    not define a guaranteed first-response time or 24-hour support
+    service. Product defects should be reported to Customer Success,
+    which coordinates with Software Engineering when technical
+    investigation is needed.
+
+7.  Information not specified This document does not state whether
+    either product has a mobile application, whether data is hosted in a
+    particular country, whether a free trial is available, or whether
+    either product integrates with a named third-party service. Do not
+    assume these features exist.

@@ -1,0 +1,64 @@
+NEXORA TECHNOLOGIES — COMPANY PROFILE Document version: 1.0 Document
+purpose: Fictional source material for RAG evaluation practice. All
+company details in this document are fictional.
+
+1.  Company overview Nexora Technologies is a fictional software and
+    digital services company founded in 2018. Its main office is in
+    Lahore, Pakistan. The company develops business software for small
+    and medium-sized organizations. Nexora’s stated mission is to make
+    everyday business processes easier to manage through reliable and
+    understandable technology.
+
+The company has 48 employees and operates from one main office. It does
+not currently maintain a branch office in another city. The standard
+office working week is Monday through Friday. The company website used
+in these training materials is www.nexora.example. This example domain
+is reserved for documentation and is not a real company website.
+
+2.  Departments Nexora has four departments:
+
+-   Software Engineering: builds, tests, and maintains the company’s
+    software.
+-   Customer Success: helps customers learn to use the products and
+    reports recurring customer problems.
+-   Sales and Partnerships: manages customer proposals, subscriptions,
+    and partner relationships.
+-   Operations and Administration: coordinates office services,
+    purchasing, and internal administration.
+
+The Customer Success department is responsible for product onboarding.
+The Software Engineering department is responsible for fixing confirmed
+software defects. Sales and Partnerships may explain subscription
+options but cannot approve technical changes. Operations and
+Administration maintains internal office procedures.
+
+3.  Main services Nexora provides three main services:
+
+-   Business workflow software: tools for organizing routine tasks and
+    approvals.
+-   Reporting dashboards: visual summaries of operational information.
+-   Implementation support: assistance with configuring the software for
+    a customer’s agreed requirements.
+
+Implementation support does not automatically include custom software
+development. Custom development requires a separate written scope and
+approval from both parties.
+
+4.  Company facts The company was founded in 2018. The main office is in
+    Lahore, Pakistan. The company has 48 employees. There are four
+    departments. The standard working week is Monday through Friday. The
+    company currently has one main office.
+
+5.  Roles and responsibility boundaries The Managing Director sets
+    overall business direction. Department managers coordinate work
+    within their departments. Employees should direct questions to the
+    department responsible for the relevant subject. For example,
+    product defect reports go to Software Engineering through the
+    Customer Success team. Questions about an invoice or subscription
+    proposal go to Sales and Partnerships.
+
+6.  Information not specified This profile does not state the company’s
+    annual revenue, the names of individual employees, the identity of
+    its external auditors, or whether it plans to open an office outside
+    Lahore. Do not infer these details from the company’s size or
+    services.

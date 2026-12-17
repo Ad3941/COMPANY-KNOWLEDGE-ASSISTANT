@@ -1,0 +1,54 @@
+NEXORA TECHNOLOGIES — PROJECT GUIDELINES Document version: 1.0 Document
+purpose: Fictional source material for RAG evaluation practice. All
+company details in this document are fictional.
+
+1.  Project delivery stages A standard Nexora customer implementation
+    has four stages: Discovery, Configuration, Validation, and Handover.
+    Discovery confirms the customer’s goals and documents the agreed
+    requirements. Configuration sets up the product according to those
+    requirements. Validation checks that the agreed workflows or
+    dashboards behave as expected. Handover provides the customer with a
+    summary of the setup and guidance for routine use.
+
+2.  Typical timeline For a standard FlowDesk implementation covering one
+    team, the planned timeline is 10 working days from the approved
+    project start date. Discovery takes 2 working days, Configuration
+    takes 4 working days, Validation takes 2 working days, and Handover
+    takes 2 working days. These stages total 10 working days.
+
+The timeline is a planning estimate. Delays in receiving customer
+information, approvals, or feedback may change the schedule. Any revised
+timeline should be recorded and communicated to the customer.
+
+3.  Responsibilities The Project Coordinator maintains the project plan,
+    records decisions, and communicates schedule updates. The Customer
+    Success representative gathers user feedback and coordinates
+    onboarding. The Software Engineering team investigates confirmed
+    product defects and advises whether a technical change is required.
+    The customer provides accurate requirements, identifies key users,
+    and reviews the configured solution during Validation.
+
+4.  Change requests A request that falls outside the approved project
+    scope must be recorded as a change request. The Project Coordinator
+    documents the requested change, its reason, and its likely effect on
+    schedule or effort. Work on the change begins only after the
+    customer and Nexora provide written approval. A discussion or
+    informal message alone does not authorize additional work.
+
+5.  Project completion The project is ready for Handover when the agreed
+    configuration has passed Validation, open issues have been recorded,
+    and the customer has received the handover summary. Any unresolved
+    issue must have an owner and a next action. Handover does not mean
+    that every possible future enhancement has been completed.
+
+6.  Cross-document relationships The Project Coordinator is part of the
+    Operations and Administration department. Customer onboarding is
+    coordinated by Customer Success. Technical defect investigation is
+    handled by Software Engineering. These role descriptions align with
+    the company profile and should be interpreted together when a
+    question asks about responsibilities across the company.
+
+7.  Information not specified These guidelines do not state a fixed
+    project budget, a penalty for missing a milestone, a guaranteed
+    implementation timeline for InsightBoard, or the name of a specific
+    customer. Such details must not be inferred.

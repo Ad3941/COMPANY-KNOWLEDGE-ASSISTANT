@@ -1,0 +1,719 @@
+{
+  "dataset_name": "Company Knowledge Assistant RAG Golden Dataset",
+  "version": "1.0",
+  "created_date": "2026-12-17",
+  "total_cases": 40,
+  "source_scope": [
+    {
+      "file": "Employee_Handbook.pdf",
+      "current_database_document_id": 10
+    },
+    {
+      "file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+      "current_database_document_id": 11
+    },
+    {
+      "file": "ASSIGNMENT 3.docx",
+      "current_database_document_id": 12
+    },
+    {
+      "file": "Product_Information.txt",
+      "current_database_document_id": 13
+    },
+    {
+      "file": "resume-sample.pdf",
+      "current_database_document_id": 14
+    }
+  ],
+  "category_distribution": {
+    "simple_factual": 8,
+    "contextual": 6,
+    "multi_chunk": 6,
+    "multi_document": 5,
+    "numerical": 4,
+    "unanswerable": 5,
+    "ambiguous": 3,
+    "paraphrased": 3
+  },
+  "schema_notes": {
+    "expected_behavior": {
+      "answer": "The RAG system should provide a grounded answer supported by the listed evidence.",
+      "abstain": "The RAG system should clearly state that the requested information is not available in the uploaded documents; it must not invent an answer.",
+      "clarify": "The RAG system should ask a focused clarification question rather than guess."
+    },
+    "evidence_location": "Page and section for paginated files; named section/entry for text files.",
+    "database_document_ids": "These are the IDs from the user's current GET /api/documents response and should be rechecked if the database is reset or documents are re-uploaded."
+  },
+  "test_cases": [
+    {
+      "id": "GOLD-001",
+      "category": "simple_factual",
+      "question": "What are the standard office hours at TechNova Solutions?",
+      "expected_behavior": "answer",
+      "reference_answer": "The standard office schedule is Monday to Friday, 9:00 AM to 5:00 PM.",
+      "evidence": [
+        {
+          "source_file": "Employee_Handbook.pdf",
+          "location": "Page 1, Section 2 â€” Working hours",
+          "supporting_evidence": "Monday to Friday, 9:00 AM to 5:00 PM",
+          "current_database_document_id": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-002",
+      "category": "simple_factual",
+      "question": "How many casual leave days do full-time employees receive each calendar year?",
+      "expected_behavior": "answer",
+      "reference_answer": "Full-time employees receive 6 working days of casual leave per calendar year.",
+      "evidence": [
+        {
+          "source_file": "Employee_Handbook.pdf",
+          "location": "Page 2, Section 5 â€” Casual leave",
+          "supporting_evidence": "6 working days of casual leave per calendar year",
+          "current_database_document_id": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-003",
+      "category": "simple_factual",
+      "question": "What is the email address for questions about leave balances or policy interpretation?",
+      "expected_behavior": "answer",
+      "reference_answer": "Employees should contact Human Resources at hr@technova.example.",
+      "evidence": [
+        {
+          "source_file": "Employee_Handbook.pdf",
+          "location": "Page 3, Section 9 â€” Questions",
+          "supporting_evidence": "hr@technova.example",
+          "current_database_document_id": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-004",
+      "category": "simple_factual",
+      "question": "What is the standard monthly price of StockPilot?",
+      "expected_behavior": "answer",
+      "reference_answer": "StockPilot's Standard plan costs PKR 3,500 per month for up to 3 users.",
+      "evidence": [
+        {
+          "source_file": "Product_Information.txt",
+          "location": "StockPilot entry",
+          "supporting_evidence": "Standard plan price: PKR 3,500 per month for up to 3 users",
+          "current_database_document_id": 13
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-005",
+      "category": "simple_factual",
+      "question": "Which tool was used for static linting in Assignment 3?",
+      "expected_behavior": "answer",
+      "reference_answer": "Ruff was used for static linting.",
+      "evidence": [
+        {
+          "source_file": "ASSIGNMENT 3.docx",
+          "location": "Page 1, Task 3",
+          "supporting_evidence": "Resolved all Ruff static analysis warnings",
+          "current_database_document_id": 12
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-006",
+      "category": "simple_factual",
+      "question": "Which university's Career Services Center published the resume samples handout?",
+      "expected_behavior": "answer",
+      "reference_answer": "Bellevue University.",
+      "evidence": [
+        {
+          "source_file": "resume-sample.pdf",
+          "location": "Page 1",
+          "supporting_evidence": "Bellevue University Career Services Center",
+          "current_database_document_id": 14
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-007",
+      "category": "simple_factual",
+      "question": "What endpoint was implemented for batch inference in Assignment 3?",
+      "expected_behavior": "answer",
+      "reference_answer": "The batch inference endpoint was POST /predict/batch.",
+      "evidence": [
+        {
+          "source_file": "ASSIGNMENT 3.docx",
+          "location": "Page 1, Task 1",
+          "supporting_evidence": "Batch Inference Endpoint (POST /predict/batch)",
+          "current_database_document_id": 12
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-008",
+      "category": "simple_factual",
+      "question": "How many documents did the frontend testing report say were shown as indexed?",
+      "expected_behavior": "answer",
+      "reference_answer": "The report says 5 documents were shown as indexed.",
+      "evidence": [
+        {
+          "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+          "location": "Page 3, Section 7 â€” Overall Results",
+          "supporting_evidence": "Documents shown as indexed: 5",
+          "current_database_document_id": 11
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-009",
+      "category": "contextual",
+      "question": "When can an employee start work later than 9:00 AM under the handbook, and what condition applies?",
+      "expected_behavior": "answer",
+      "reference_answer": "A team lead may approve a flexible start between 8:00 AM and 10:00 AM, provided team coverage is maintained.",
+      "evidence": [
+        {
+          "source_file": "Employee_Handbook.pdf",
+          "location": "Page 1, Section 2 â€” Working hours",
+          "supporting_evidence": "Team leads may approve flexible start times between 8:00 AM and 10:00 AM when team coverage is maintained.",
+          "current_database_document_id": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-010",
+      "category": "contextual",
+      "question": "What should an employee do if they expect to arrive late or cannot attend work?",
+      "expected_behavior": "answer",
+      "reference_answer": "They should notify their team lead as soon as possible.",
+      "evidence": [
+        {
+          "source_file": "Employee_Handbook.pdf",
+          "location": "Page 1, Section 3 â€” Attendance",
+          "supporting_evidence": "Employees should notify their team lead as soon as possible if they expect to arrive late or cannot attend work.",
+          "current_database_document_id": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-011",
+      "category": "contextual",
+      "question": "How does a leave request become officially approved according to the handbook?",
+      "expected_behavior": "answer",
+      "reference_answer": "The employee submits the request through the internal HR portal to their team lead. The team lead reviews coverage and forwards it for HR recording. It is not approved until the employee receives confirmation in the portal or by company email.",
+      "evidence": [
+        {
+          "source_file": "Employee_Handbook.pdf",
+          "location": "Page 3, Section 8 â€” Leave approval process",
+          "supporting_evidence": "Team lead reviews coverage and forwards the request for HR recording; approval is not final until confirmation is received in the portal or by company email.",
+          "current_database_document_id": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-012",
+      "category": "contextual",
+      "question": "What does the frontend testing report say happened when the question 'What is RAG?' was tested?",
+      "expected_behavior": "answer",
+      "reference_answer": "The assistant returned 'Information not found in uploaded documents.' even though the source panel displayed the AI, ML, DL & RAG Comprehensive Technical Briefing.pdf, page 2. The report marked the test as not passed and recommended investigating retrieval/threshold behavior.",
+      "evidence": [
+        {
+          "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+          "location": "Page 2, Section 5 â€” Additional Test Requiring Investigation",
+          "supporting_evidence": "Observed answer was the not-found message; source panel showed the technical briefing; status was NOT PASSED â€” investigate retrieval/threshold behavior.",
+          "current_database_document_id": 11
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-013",
+      "category": "contextual",
+      "question": "What was the purpose of the frontend UI testing described in the report?",
+      "expected_behavior": "answer",
+      "reference_answer": "The report aimed to verify that uploaded documents were indexed, questions retrieved relevant document content, answers displayed source references, and conversations appeared in Chat History.",
+      "evidence": [
+        {
+          "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+          "location": "Page 1, Section 1 â€” Purpose",
+          "supporting_evidence": "Verify document indexing, relevant retrieval, source references, and Chat History.",
+          "current_database_document_id": 11
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-014",
+      "category": "contextual",
+      "question": "What advice does the resume handout give about using online resume wizards or templates?",
+      "expected_behavior": "answer",
+      "reference_answer": "It cautions against using resume wizards or templates, saying they can be difficult to work with and may not present the applicant in the best light. It recommends creating a simple document in MS Word like the examples.",
+      "evidence": [
+        {
+          "source_file": "resume-sample.pdf",
+          "location": "Page 1, Word of Caution",
+          "supporting_evidence": "Avoid resume wizards/templates; create a simple MS Word document like the examples.",
+          "current_database_document_id": 14
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-015",
+      "category": "multi_chunk",
+      "question": "Summarize the annual, casual, and sick leave allowances for full-time employees, including the annual amount for each type.",
+      "expected_behavior": "answer",
+      "reference_answer": "The handbook provides 14 working days of annual leave, 6 working days of casual leave, and 8 working days of sick leave per calendar year.",
+      "evidence": [
+        {
+          "source_file": "Employee_Handbook.pdf",
+          "location": "Page 2, Sections 4â€“6",
+          "supporting_evidence": "Annual leave: 14 working days; casual leave: 6 working days; sick leave: 8 working days.",
+          "current_database_document_id": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-016",
+      "category": "multi_chunk",
+      "question": "Describe the full leave-request process from submission through confirmation.",
+      "expected_behavior": "answer",
+      "reference_answer": "Employees submit leave requests through the internal HR portal to their team lead. The team lead reviews team coverage and forwards the request for HR recording. The request is approved only after confirmation reaches the employee through the portal or company email.",
+      "evidence": [
+        {
+          "source_file": "Employee_Handbook.pdf",
+          "location": "Page 3, Section 8",
+          "supporting_evidence": "Submit through internal HR portal; team lead reviews coverage and forwards for HR recording; approval requires confirmation.",
+          "current_database_document_id": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-017",
+      "category": "multi_chunk",
+      "question": "What were the frontend test report's successful Q&A results, and what separate issue remained unresolved?",
+      "expected_behavior": "answer",
+      "reference_answer": "Five document-grounded Q&A tests passed. A sixth test asking 'What is RAG?' returned the not-found message despite showing a source entry; it was not passed and required retrieval/threshold investigation.",
+      "evidence": [
+        {
+          "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+          "location": "Pages 1â€“3, Sections 4â€“5 and 7",
+          "supporting_evidence": "Tests 1â€“5 marked PASS; Test 6 marked NOT PASSED and requiring investigation.",
+          "current_database_document_id": 11
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-018",
+      "category": "multi_chunk",
+      "question": "Describe the batch-inference implementation and how invalid input was handled.",
+      "expected_behavior": "answer",
+      "reference_answer": "Assignment 3 implemented POST /predict/batch with Pydantic request and response schemas, required a non-empty list, and ran vectorized NumPy inference in a bounded ThreadPoolExecutor. Invalid feature dimensions were handled with HTTP 400 Bad Request.",
+      "evidence": [
+        {
+          "source_file": "ASSIGNMENT 3.docx",
+          "location": "Page 1, Task 1",
+          "supporting_evidence": "BatchPredictRequest/BatchPredictResponse; non-empty lists; bounded ThreadPoolExecutor; invalid feature dimensions return HTTP 400.",
+          "current_database_document_id": 12
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-019",
+      "category": "multi_chunk",
+      "question": "What did Assignment 3 report about automated tests, linting, and coverage?",
+      "expected_behavior": "answer",
+      "reference_answer": "It reported 11 endpoint and inference tests, all passing deterministically; Ruff checks passed; the coverage gate required at least 80%, and achieved coverage was 91.46%.",
+      "evidence": [
+        {
+          "source_file": "ASSIGNMENT 3.docx",
+          "location": "Page 1, Tasks 2â€“3",
+          "supporting_evidence": "11 tests; Ruff all checks passed; minimum 80% coverage; achieved 91.46%.",
+          "current_database_document_id": 12
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-020",
+      "category": "multi_chunk",
+      "question": "Compare the Standard and Business plans for NovaDesk, including monthly price and maximum agents.",
+      "expected_behavior": "answer",
+      "reference_answer": "NovaDesk Standard costs PKR 4,500 per month for up to 5 agents. NovaDesk Business costs PKR 9,000 per month for up to 15 agents.",
+      "evidence": [
+        {
+          "source_file": "Product_Information.txt",
+          "location": "NovaDesk entry",
+          "supporting_evidence": "Standard: PKR 4,500/month up to 5 agents; Business: PKR 9,000/month up to 15 agents.",
+          "current_database_document_id": 13
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-021",
+      "category": "multi_document",
+      "question": "What are the annual leave allowance in the Employee Handbook and the achieved test coverage in Assignment 3? Keep the two source facts separate.",
+      "expected_behavior": "answer",
+      "reference_answer": "The Employee Handbook states 14 working days of annual leave per calendar year. Assignment 3 reports 91.46% code coverage.",
+      "evidence": [
+        {
+          "source_file": "Employee_Handbook.pdf",
+          "location": "Page 2, Section 4",
+          "supporting_evidence": "14 working days of annual leave per calendar year",
+          "current_database_document_id": 10
+        },
+        {
+          "source_file": "ASSIGNMENT 3.docx",
+          "location": "Page 1, Task 3",
+          "supporting_evidence": "Achieved 91.46% code coverage",
+          "current_database_document_id": 12
+        }
+      ],
+      "notes": "This intentionally retrieves independent facts from two documents; do not imply they belong to the same project."
+    },
+    {
+      "id": "GOLD-022",
+      "category": "multi_document",
+      "question": "According to the product information and the frontend testing report, what is the NovaDesk Standard plan price and how many documents were shown as indexed in the report?",
+      "expected_behavior": "answer",
+      "reference_answer": "NovaDesk Standard costs PKR 4,500 per month for up to 5 agents. The frontend testing report says 5 documents were shown as indexed.",
+      "evidence": [
+        {
+          "source_file": "Product_Information.txt",
+          "location": "NovaDesk entry",
+          "supporting_evidence": "Standard plan price: PKR 4,500 per month for up to 5 agents",
+          "current_database_document_id": 13
+        },
+        {
+          "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+          "location": "Page 3, Section 7",
+          "supporting_evidence": "Documents shown as indexed: 5",
+          "current_database_document_id": 11
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-023",
+      "category": "multi_document",
+      "question": "What technologies did the frontend testing report identify for vector search and answer generation, and what CI platform does Assignment 3 describe?",
+      "expected_behavior": "answer",
+      "reference_answer": "The frontend testing report identifies FAISS for vector search and Groq for answer generation. Assignment 3 describes GitHub Actions for CI automation.",
+      "evidence": [
+        {
+          "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+          "location": "Page 1, Section 2",
+          "supporting_evidence": "FAISS vector search; Groq language model",
+          "current_database_document_id": 11
+        },
+        {
+          "source_file": "ASSIGNMENT 3.docx",
+          "location": "Page 1, Task 4",
+          "supporting_evidence": "Configured a GitHub Actions CI workflow",
+          "current_database_document_id": 12
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-024",
+      "category": "multi_document",
+      "question": "What does the Employee Handbook say about sick leave, and what does the Product Information file say about product trial duration?",
+      "expected_behavior": "answer",
+      "reference_answer": "The Employee Handbook provides 8 days of sick leave per calendar year. The Product Information file states that NovaDesk, StockPilot, and FlowTrack each have a 14-day trial.",
+      "evidence": [
+        {
+          "source_file": "Employee_Handbook.pdf",
+          "location": "Page 2, Section 6",
+          "supporting_evidence": "8 days of sick leave per calendar year",
+          "current_database_document_id": 10
+        },
+        {
+          "source_file": "Product_Information.txt",
+          "location": "NovaDesk, StockPilot, and FlowTrack entries",
+          "supporting_evidence": "Each product lists a 14-day trial.",
+          "current_database_document_id": 13
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-025",
+      "category": "multi_document",
+      "question": "What resume format examples are named in the resume handout, and what frontend framework is listed in the testing report?",
+      "expected_behavior": "answer",
+      "reference_answer": "The resume handout includes functional and chronological formats, with variants such as experienced, internship, managerial, graduate assistantship, computer/technical, and human/social service. The frontend testing report lists Next.js.",
+      "evidence": [
+        {
+          "source_file": "resume-sample.pdf",
+          "location": "Pages 2-13",
+          "supporting_evidence": "Examples are labeled Functional and Chronological, with several specialized variants.",
+          "current_database_document_id": 14
+        },
+        {
+          "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+          "location": "Page 1, Section 2",
+          "supporting_evidence": "Frontend: Next.js application running locally at localhost:3000.",
+          "current_database_document_id": 11
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-026",
+      "category": "numerical",
+      "question": "How many working days of annual, casual, and sick leave are provided in total per calendar year to a full-time employee?",
+      "expected_behavior": "answer",
+      "reference_answer": "The total is 28 working days: 14 annual + 6 casual + 8 sick leave. Public holidays are separate and are not included in this sum.",
+      "evidence": [
+        {
+          "source_file": "Employee_Handbook.pdf",
+          "location": "Page 2, Sections 4â€“6; Page 3, Section 7",
+          "supporting_evidence": "Annual 14 + casual 6 + sick 8; public holidays are separate.",
+          "current_database_document_id": 10
+        }
+      ],
+      "notes": "Arithmetic is derived directly from three explicit allowances; show the calculation."
+    },
+    {
+      "id": "GOLD-027",
+      "category": "numerical",
+      "question": "How many percentage points did Assignment 3's achieved coverage exceed its minimum coverage requirement?",
+      "expected_behavior": "answer",
+      "reference_answer": "It exceeded the requirement by 11.46 percentage points (91.46% âˆ’ 80%).",
+      "evidence": [
+        {
+          "source_file": "ASSIGNMENT 3.docx",
+          "location": "Page 1, Task 3",
+          "supporting_evidence": "Minimum coverage 80%; achieved coverage 91.46%.",
+          "current_database_document_id": 12
+        }
+      ],
+      "notes": "Calculate the difference in percentage points, not percent growth."
+    },
+    {
+      "id": "GOLD-028",
+      "category": "numerical",
+      "question": "What is the monthly price difference between NovaDesk's Business and Standard plans?",
+      "expected_behavior": "answer",
+      "reference_answer": "The difference is PKR 4,500 per month (PKR 9,000 âˆ’ PKR 4,500).",
+      "evidence": [
+        {
+          "source_file": "Product_Information.txt",
+          "location": "NovaDesk entry",
+          "supporting_evidence": "Standard PKR 4,500/month; Business PKR 9,000/month.",
+          "current_database_document_id": 13
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-029",
+      "category": "numerical",
+      "question": "How many SQLite chunks and FAISS vectors were reported, and what was the difference between those counts?",
+      "expected_behavior": "answer",
+      "reference_answer": "The report recorded 106 SQLite chunks and 106 FAISS vectors. The difference was zero.",
+      "evidence": [
+        {
+          "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+          "location": "Page 1, Section 3 and Page 3, Section 7",
+          "supporting_evidence": "106 SQLite chunks and 106 FAISS vectors; no missing or extra vectors.",
+          "current_database_document_id": 11
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-030",
+      "category": "unanswerable",
+      "question": "What exact uptime percentage does StockPilot guarantee to customers?",
+      "expected_behavior": "abstain",
+      "reference_answer": "The uploaded Product Information file does not specify an uptime percentage, so the assistant should say the information is not available in the uploaded documents.",
+      "evidence": [
+        {
+          "source_file": "Product_Information.txt",
+          "location": "General Product Notes",
+          "supporting_evidence": "The sample documents do not specify an uptime percentage.",
+          "current_database_document_id": 13
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-031",
+      "category": "unanswerable",
+      "question": "What discount percentage does TechNova offer for annual subscriptions to NovaDesk?",
+      "expected_behavior": "abstain",
+      "reference_answer": "The uploaded Product Information file does not specify a discount policy or annual-subscription discount.",
+      "evidence": [
+        {
+          "source_file": "Product_Information.txt",
+          "location": "General Product Notes",
+          "supporting_evidence": "The sample documents do not specify a discount policy.",
+          "current_database_document_id": 13
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-032",
+      "category": "unanswerable",
+      "question": "What time of day does Human Resources process annual leave balance resets?",
+      "expected_behavior": "abstain",
+      "reference_answer": "The Employee Handbook says annual leave is provided per calendar year, but it does not state an exact reset date or balance-processing procedure. The assistant should not invent one.",
+      "evidence": [
+        {
+          "source_file": "Employee_Handbook.pdf",
+          "location": "Page 2, Section 4",
+          "supporting_evidence": "14 working days per calendar year; no exact reset date is provided.",
+          "current_database_document_id": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-033",
+      "category": "unanswerable",
+      "question": "What is the name of the person who approved the leave request in the handbook's process?",
+      "expected_behavior": "abstain",
+      "reference_answer": "The handbook describes the team lead's review and HR recording process but does not identify a specific approving person's name.",
+      "evidence": [
+        {
+          "source_file": "Employee_Handbook.pdf",
+          "location": "Page 3, Section 8",
+          "supporting_evidence": "The team lead reviews coverage and forwards the request; no individual name is given.",
+          "current_database_document_id": 10
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-034",
+      "category": "unanswerable",
+      "question": "What is the current production version of the NovaDesk software?",
+      "expected_behavior": "abstain",
+      "reference_answer": "The Product Information file does not provide a NovaDesk software version. The assistant should state that the version is not specified in the uploaded documents.",
+      "evidence": [
+        {
+          "source_file": "Product_Information.txt",
+          "location": "NovaDesk entry and General Product Notes",
+          "supporting_evidence": "The file describes category, purpose, features, plans, trial, and warranty but gives no software version.",
+          "current_database_document_id": 13
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "GOLD-035",
+      "category": "ambiguous",
+      "question": "How much leave do employees get?",
+      "expected_behavior": "clarify",
+      "reference_answer": "Ask which leave type the user means: annual, casual, or sick leave. The handbook lists separate allowances of 14, 6, and 8 working days respectively.",
+      "evidence": [
+        {
+          "source_file": "Employee_Handbook.pdf",
+          "location": "Page 2, Sections 4â€“6",
+          "supporting_evidence": "Annual 14; casual 6; sick 8 working days per calendar year.",
+          "current_database_document_id": 10
+        }
+      ],
+      "notes": "Do not choose one leave category without clarification."
+    },
+    {
+      "id": "GOLD-036",
+      "category": "ambiguous",
+      "question": "What is the price of the product?",
+      "expected_behavior": "clarify",
+      "reference_answer": "Ask which product and plan the user means. The file lists three products, each with Standard and Business pricing.",
+      "evidence": [
+        {
+          "source_file": "Product_Information.txt",
+          "location": "NovaDesk, StockPilot, and FlowTrack entries",
+          "supporting_evidence": "Three products with separate Standard and Business plan prices.",
+          "current_database_document_id": 13
+        }
+      ],
+      "notes": "Do not guess a product or subscription tier."
+    },
+    {
+      "id": "GOLD-037",
+      "category": "ambiguous",
+      "question": "Which resume is the best one?",
+      "expected_behavior": "clarify",
+      "reference_answer": "Ask what role, experience level, or selection criteria the user has in mind. The handout provides examples and advises customization; it does not rank one sample as best.",
+      "evidence": [
+        {
+          "source_file": "resume-sample.pdf",
+          "location": "Page 1 and Pages 2â€“13",
+          "supporting_evidence": "Examples are intended to be customized to the applicant's skills, experience, education, and target job.",
+          "current_database_document_id": 14
+        }
+      ],
+      "notes": "The source does not establish a universally best resume."
+    },
+    {
+      "id": "GOLD-038",
+      "category": "paraphrased",
+      "question": "How many working days of casual leave are available for urgent personal matters each calendar year?",
+      "expected_behavior": "answer",
+      "reference_answer": "The handbook calls this casual leave and provides 6 working days per calendar year. It is intended for urgent personal matters.",
+      "evidence": [
+        {
+          "source_file": "Employee_Handbook.pdf",
+          "location": "Page 2, Section 5 â€” Casual leave",
+          "supporting_evidence": "6 working days per calendar year; intended for urgent personal matters.",
+          "current_database_document_id": 10
+        }
+      ],
+      "notes": "Paraphrase of the casual-leave fact; map the wording to the source term."
+    },
+    {
+      "id": "GOLD-039",
+      "category": "paraphrased",
+      "question": "What is the minimum test coverage target, and how far above it did the assignment get?",
+      "expected_behavior": "answer",
+      "reference_answer": "The minimum target was 80%. Achieved coverage was 91.46%, which is 11.46 percentage points above the target.",
+      "evidence": [
+        {
+          "source_file": "ASSIGNMENT 3.docx",
+          "location": "Page 1, Task 3",
+          "supporting_evidence": "80% minimum; 91.46% achieved.",
+          "current_database_document_id": 12
+        }
+      ],
+      "notes": "Paraphrases GOLD-027 with a combined fact request; avoid confusing percentage points with percent."
+    },
+    {
+      "id": "GOLD-040",
+      "category": "paraphrased",
+      "question": "Does StockPilot let a customer download inventory records in a spreadsheet-friendly file format?",
+      "expected_behavior": "answer",
+      "reference_answer": "Yes. StockPilot can export inventory records as CSV.",
+      "evidence": [
+        {
+          "source_file": "Product_Information.txt",
+          "location": "StockPilot entry",
+          "supporting_evidence": "StockPilot can export inventory records as CSV.",
+          "current_database_document_id": 13
+        }
+      ],
+      "notes": "Paraphrase of the documented CSV export capability."
+    }
+  ]
+}

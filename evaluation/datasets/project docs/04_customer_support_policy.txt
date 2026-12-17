@@ -1,0 +1,55 @@
+NEXORA TECHNOLOGIES — CUSTOMER SUPPORT POLICY Document version: 1.0
+Document purpose: Fictional source material for RAG evaluation practice.
+All company details in this document are fictional.
+
+1.  Support channels and hours Customers can contact Nexora Customer
+    Success by email from Monday through Friday, 9:00 a.m. to 5:00 p.m.
+    Pakistan Standard Time. Messages received outside these hours are
+    reviewed on the next working day. This policy does not promise
+    round-the-clock support.
+
+2.  Initial response targets For a standard support request received
+    during business hours, the target for an initial response is within
+    one business day. This is a target, not a guarantee that the issue
+    will be fully resolved within one day. Complex technical problems
+    may require investigation by Software Engineering.
+
+3.  Refund requests A customer may request a subscription refund within
+    15 calendar days of the initial purchase. The customer must submit
+    the request by email and include the account email address, product
+    name, purchase date, and a short explanation. Customer Success
+    checks the request and forwards eligible cases for review. A refund
+    is not automatic merely because a request has been submitted.
+
+4.  Refund exclusions and review The policy does not promise a refund
+    for every renewal payment. Renewal-related requests are reviewed
+    individually by the appropriate team. The policy also does not state
+    a guaranteed processing time after a refund is approved. Customers
+    should not be told that a refund will arrive on a specific date
+    unless an authorized team has confirmed it.
+
+5.  Service cancellation Customers who want to stop a subscription
+    should contact Sales and Partnerships before the next billing date.
+    The customer should provide the account email and the product
+    subscription they want to cancel. The team confirms the cancellation
+    status in writing. This policy does not specify whether
+    partial-month charges are prorated.
+
+6.  Reporting a product issue Customers should email Customer Success
+    with a description of the problem, the product name, and the steps
+    that led to the issue. Customers may include a screenshot if it does
+    not expose passwords, personal data, or other confidential
+    information. Customer Success records the report and coordinates
+    technical investigation with Software Engineering when appropriate.
+
+7.  Delivery and physical goods Nexora’s products described in this
+    dataset are software subscriptions. This policy does not describe
+    shipping, physical delivery, courier services, or international
+    delivery arrangements.
+
+8.  Information not specified This policy does not specify a guaranteed
+    refund processing duration, a renewal refund entitlement, a
+    service-credit amount, or a phone support number. If a customer asks
+    about these details, staff should say that the policy does not
+    provide that information and refer the question to the appropriate
+    team.
