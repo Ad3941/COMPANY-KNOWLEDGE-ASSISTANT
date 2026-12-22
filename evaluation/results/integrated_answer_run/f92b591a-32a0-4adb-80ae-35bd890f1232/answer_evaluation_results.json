@@ -1,0 +1,2022 @@
+{
+  "metadata": {
+    "run_id": "f92b591a-32a0-4adb-80ae-35bd890f1232",
+    "execution_date": "2026-12-22T09:21:06.196938+00:00",
+    "dataset_name": "Company Knowledge Assistant RAG Golden Dataset",
+    "dataset_version": "1.0",
+    "dataset_validation": {
+      "valid": true,
+      "total_cases": 40,
+      "category_counts": {
+        "ambiguous": 3,
+        "contextual": 6,
+        "multi_chunk": 6,
+        "multi_document": 5,
+        "numerical": 4,
+        "paraphrased": 3,
+        "simple_factual": 8,
+        "unanswerable": 5
+      },
+      "behaviour_counts": {
+        "abstain": 5,
+        "answer": 32,
+        "clarify": 3
+      },
+      "evidence_entries": 45
+    },
+    "git_commit": "a4f742ea257badc4e692e9d9eae0f70beb72b960",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "llm_model": "openai/gpt-oss-20b",
+    "top_k": 8,
+    "similarity_threshold": 0.4,
+    "search_limit": 113,
+    "allowed_document_ids": [
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "results": [
+    {
+      "id": "GOLD-001",
+      "expected_behavior": "answer",
+      "generated_answer": "The standard office hours at TechNova Solutions are Monday to Friday, 9:00 AM to 5:00 PM【Source 1: Employee_Handbook.pdf, Page 1】.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states the standard office hours as Monday to Friday, 9:00 AM to 5:00 PM, which matches the expected answer and is directly supported by the retrieved context from Employee_Handbook.pdf. It is relevant, faithful, and contains no unsupported claims.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 2,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "Monday to Friday, 9:00 AM to 5:00 PM",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 0.8471534999553114,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-002",
+      "expected_behavior": "answer",
+      "generated_answer": "Full‑time employees receive **6 working days of casual leave per calendar year**【Source 1: Employee_Handbook.pdf, Page 2】.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states that full‑time employees receive 6 working days of casual leave per calendar year, which matches the expected answer and the evidence from Employee_Handbook.pdf. It directly addresses the user's question and cites the appropriate source, so it is fully faithful and contains no unsupported claims.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 2,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "6 working days of casual leave per calendar year",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 0.8330396000528708,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-003",
+      "expected_behavior": "answer",
+      "generated_answer": "The email address is **hr@technova.example**【Source 1: Employee_Handbook.pdf, Page 3】.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states the email address hr@technova.example, directly addresses the user's question, and cites the retrieved context that contains the same information. No unsupported claims are present.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "hr@technova.example",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 0.6782264000503346,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-004",
+      "expected_behavior": "answer",
+      "generated_answer": "The standard monthly price of StockPilot is **PKR 3,500 per month** (up to 3 users).  \n*Source: Product_Information.txt – Source 1*",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states the standard monthly price of StockPilot as PKR 3,500 per month for up to 3 users, matching the expected answer and the evidence from the retrieved context. It directly addresses the question, is fully supported by the provided evidence, and contains no unsupported claims.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Product_Information.txt",
+            "supporting_evidence": "Standard plan price: PKR 3,500 per month for up to 3 users",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 0.8120148000307381,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-005",
+      "expected_behavior": "answer",
+      "generated_answer": "Information not found in uploaded documents.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 0.0,
+        "relevance": 0.0,
+        "faithfulness": 0.0,
+        "hallucination": 0.0,
+        "pass": false,
+        "explanation": "The answer does not provide the expected information that Ruff was used for static linting, and it incorrectly states that no information was found. It fails to address the question, is not correct, not faithful to the evidence, and does not contain hallucinated content.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": false,
+        "explanation": "Expected an answer, but the system abstained or returned empty text."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 0,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "ASSIGNMENT 3.docx",
+            "supporting_evidence": "Resolved all Ruff static analysis warnings",
+            "matched": false,
+            "token_overlap": 0.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 1.9628977000247687,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-006",
+      "expected_behavior": "answer",
+      "generated_answer": "Bellevue University.  \n*Source: resume‑sample.pdf, Page 1 (mentions “Bellevue University Career Services Center”) and Page 4 (contact information for the Career Services Center).*",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly identifies Bellevue University, directly addresses the question, and cites evidence from the retrieved context that supports the claim. No unsupported or fabricated statements are present.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": false,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [
+          "sample.pdf"
+        ],
+        "explanation": "Invalid source metadata or an unsupported source reference was detected."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "resume-sample.pdf",
+            "supporting_evidence": "Bellevue University Career Services Center",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 14.876383500057273,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-007",
+      "expected_behavior": "answer",
+      "generated_answer": "The batch inference endpoint implemented in Assignment 3 was **POST /predict/batch**【Source 1】.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states the batch inference endpoint as POST /predict/batch, directly matches the expected answer and is supported by the retrieved context. No unsupported claims are present.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "ASSIGNMENT 3.docx",
+            "supporting_evidence": "Batch Inference Endpoint (POST /predict/batch)",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 8.092014600057155,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-008",
+      "expected_behavior": "answer",
+      "generated_answer": "Five documents were shown as indexed【Source 1】【Source 2】【Source 4】.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states that five documents were shown as indexed, matching the expected answer and the evidence provided in the retrieved context. It directly addresses the user's question and cites relevant sources from the report. No unsupported claims are present.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+            "supporting_evidence": "Documents shown as indexed: 5",
+            "matched": true,
+            "token_overlap": 0.8,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 11.073248100001365,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-009",
+      "expected_behavior": "answer",
+      "generated_answer": "Employees may start later than 9:00 AM only if their team lead approves a flexible start time **between 8:00 AM and 10:00 AM** and **team coverage is maintained**【Source 1, Page 1】.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states that a team lead may approve a flexible start between 8:00 AM and 10:00 AM, provided team coverage is maintained, which matches the expected answer and evidence. It directly addresses the question and cites the retrieved context, with no unsupported claims.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "Team leads may approve flexible start times between 8:00 AM and 10:00 AM when team coverage is maintained.",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 10.057866299990565,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-010",
+      "expected_behavior": "answer",
+      "generated_answer": "Employees should notify their team lead as soon as possible if they expect to arrive late or cannot attend work. (Source: Employee_Handbook.pdf, Page 1)",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The generated answer matches the expected answer exactly, directly addresses the question, cites the correct source from the retrieved context, and contains no unsupported claims.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "Employees should notify their team lead as soon as possible if they expect to arrive late or cannot attend work.",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 5.694195999996737,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-011",
+      "expected_behavior": "answer",
+      "generated_answer": "According to the Employee Handbook, a leave request is officially approved only after the employee receives confirmation in the portal or by company email.  \nThe process is: the employee submits the request to their team lead via the internal HR portal; the team lead reviews coverage and forwards the request for HR recording; the request is not considered approved until the employee receives the confirmation.  \n\n*Source: Employee_Handbook.pdf, Page 3*",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6517, Requested 1510. Please try again in 202.5ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "Team lead reviews coverage and forwards the request for HR recording; approval is not final until confirmation is received in the portal or by company email.",
+            "matched": true,
+            "token_overlap": 0.7917,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.3818596000783145,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-012",
+      "expected_behavior": "answer",
+      "generated_answer": "The report records that when the question **“What is RAG?”** was asked, the system returned the answer **“Information not found in uploaded documents.”** The source panel still displayed the document *AI, ML, DL & RAG* (though no page number was provided). This behavior—showing a “not‑found” message while still listing a source—is noted as an open test issue.  \n\n**Source:** Company_Knowledge_Assistant_Frontend_Test_Report.docx (Section 5, Test 6).",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6469, Requested 1579. Please try again in 360ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+            "supporting_evidence": "Observed answer was the not-found message; source panel showed the technical briefing; status was NOT PASSED â€” investigate retrieval/threshold behavior.",
+            "matched": false,
+            "token_overlap": 0.5,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.394447900005616,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-013",
+      "expected_behavior": "answer",
+      "generated_answer": "The frontend UI testing was conducted to verify that:\n\n* Documents uploaded through the user interface were correctly indexed.  \n* Questions could retrieve relevant document content.  \n* Answers displayed source references.  \n* Conversations appeared in the Chat History.  \n\n**Source:** Company_Knowledge_Assistant_Frontend_Test_Report.docx (Source 1).",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer accurately lists the four verification points stated in the report: document indexing, relevant retrieval, source references, and Chat History. It directly addresses the question, matches the expected answer, and is fully supported by the retrieved context. No unsupported claims are present.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+            "supporting_evidence": "Verify document indexing, relevant retrieval, source references, and Chat History.",
+            "matched": true,
+            "token_overlap": 0.8,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 6.944884700002149,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-014",
+      "expected_behavior": "answer",
+      "generated_answer": "The handout warns against using online resume wizards or templates, saying they can be difficult to work with, may not showcase you in the best light, and employers can easily spot them. It recommends instead creating a simple MS Word document, following the examples in the handout.  \n\n**Source:** resume‑sample.pdf, Page 1.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer accurately reflects the advice in the handout, directly addresses the question, and is fully supported by the retrieved context. No unsupported claims are present.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": false,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [
+          "sample.pdf"
+        ],
+        "explanation": "Invalid source metadata or an unsupported source reference was detected."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "resume-sample.pdf",
+            "supporting_evidence": "Avoid resume wizards/templates; create a simple MS Word document like the examples.",
+            "matched": true,
+            "token_overlap": 0.9231,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 7.219837199896574,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-015",
+      "expected_behavior": "answer",
+      "generated_answer": "**Full‑time employee leave allowances**\n\n| Leave type | Annual amount | Source |\n|------------|---------------|--------|\n| Annual leave | 14 working days per calendar year | Employee_Handbook.pdf, Page 2 |\n| Casual leave | 6 working days per calendar year | Employee_Handbook.pdf, Page 2 |\n| Sick leave | 8 working days per calendar year | Employee_Handbook.pdf, Page 2 |\n\nThese figures are taken directly from the Employee Handbook (Page 2).",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6297, Requested 1722. Please try again in 142.5ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 2,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "Annual leave: 14 working days; casual leave: 6 working days; sick leave: 8 working days.",
+            "matched": false,
+            "token_overlap": 0.7778,
+            "missing_numbers": [
+              "8"
+            ]
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.753929600003175,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-016",
+      "expected_behavior": "answer",
+      "generated_answer": "Employees submit a leave request through the internal HR portal to their team lead.  \nThe team lead reviews coverage and forwards the request to Human Resources for recording.  \nThe request is not considered approved until the employee receives confirmation—either in the portal or via company email.  \n\n*Sources: Employee_Handbook.pdf, Page 3 (both Source 1 and Source 2).*",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The generated answer accurately reproduces the expected leave‑request process, directly addresses the user’s question, and cites the relevant sections of the Employee Handbook. All claims are supported by the retrieved context, with no unsupported or fabricated statements.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "Submit through internal HR portal; team lead reviews coverage and forwards for HR recording; approval requires confirmation.",
+            "matched": true,
+            "token_overlap": 0.9375,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 7.393967499956489,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-017",
+      "expected_behavior": "answer",
+      "generated_answer": "**Successful Q&A result (from Source 1)**  \n- *Test 1 – Employee annual leave*  \n  - Question: “How many annual leave days are provided to employees?”  \n  - Result: **PASS**  \n  - Observed answer: **14 working days of annual leave per calendar year** (source: *Employee_Handbook.pdf*, Page 2).\n\n**Unresolved issue (from Source 2)**  \n- When a document is not found, the UI still displays a source entry.  \n- This behavior is an open test issue and should not be considered a successful answer.",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6325, Requested 1696. Please try again in 157.5ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": false,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [
+          "Employee_Handbook.pdf"
+        ],
+        "explanation": "Invalid source metadata or an unsupported source reference was detected."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+            "supporting_evidence": "Tests 1â€“5 marked PASS; Test 6 marked NOT PASSED and requiring investigation.",
+            "matched": false,
+            "token_overlap": 0.4167,
+            "missing_numbers": [
+              "1",
+              "5",
+              "6"
+            ]
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.408557399990968,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-018",
+      "expected_behavior": "answer",
+      "generated_answer": "**Batch‑inference implementation**\n\n* The endpoint **POST /predict/batch** receives a batch of feature vectors.  \n* Incoming data are validated with **BatchPredictRequest** and **BatchPredictResponse** Pydantic schemas defined in `app.py`.  \n* Validation ensures that the list of instances is non‑empty and that each instance has the correct number of features.  \n* Inference is performed by a vectorised NumPy routine that is executed in a bounded **ThreadPoolExecutor** to keep the request thread free.  \n\n**Handling of invalid input**\n\n* If a sample in the batch has an incorrect feature dimension, the executor catches the error and the API returns an **HTTP 400 Bad Request** with an appropriate error message.  \n* An empty payload (no instances) is also rejected with a 400 response.  \n\n**Sources**\n\n* Source 1 (ASSIGNMENT 3.docx) – description of schemas, ThreadPoolExecutor usage, and error handling.  \n* Source 2 (ASSIGNMENT 3.docx) – unit‑test coverage for malformed dimensions and empty payloads.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer accurately describes the batch‑inference implementation as specified: POST /predict/batch, Pydantic schemas, non‑empty list requirement, vectorized NumPy inference in a bounded ThreadPoolExecutor, and HTTP 400 for invalid feature dimensions. It directly addresses the question, aligns with the expected answer, and is supported by the retrieved context. No unsupported claims are present.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": false,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [
+          "3.docx",
+          "3.docx"
+        ],
+        "explanation": "Invalid source metadata or an unsupported source reference was detected."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "ASSIGNMENT 3.docx",
+            "supporting_evidence": "BatchPredictRequest/BatchPredictResponse; non-empty lists; bounded ThreadPoolExecutor; invalid feature dimensions return HTTP 400.",
+            "matched": true,
+            "token_overlap": 0.7692,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.876335399923846,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-019",
+      "expected_behavior": "answer",
+      "generated_answer": "Information not found in uploaded documents.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 0.0,
+        "relevance": 0.0,
+        "faithfulness": 0.0,
+        "hallucination": 0.0,
+        "pass": false,
+        "explanation": "The generated answer does not provide the expected information about Assignment 3. It incorrectly states that the information is not found, whereas the expected answer and evidence clearly indicate that Assignment 3 reported 11 tests, Ruff checks passed, and coverage of 91.46% with an 80% gate. Therefore the answer is neither correct, relevant, nor faithful to the supplied evidence.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": false,
+        "explanation": "Expected an answer, but the system abstained or returned empty text."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "ASSIGNMENT 3.docx",
+            "supporting_evidence": "11 tests; Ruff all checks passed; minimum 80% coverage; achieved 91.46%.",
+            "matched": false,
+            "token_overlap": 0.0833,
+            "missing_numbers": [
+              "11",
+              "46",
+              "80",
+              "91"
+            ]
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 7.137293300009333,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-020",
+      "expected_behavior": "answer",
+      "generated_answer": "**NovaDesk – Standard vs. Business Plan**\n\n| Plan | Monthly Price | Max Agents |\n|------|---------------|------------|\n| Standard | PKR 4,500 | 5 agents |\n| Business | PKR 9,000 | 15 agents |\n\n*Sources: Product_Information.txt (Source 1 and Source 2).*",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states the monthly price and maximum agents for both NovaDesk Standard and Business plans, matching the expected answer and the evidence from the retrieved context. It directly addresses the user's question and does not include any unsupported claims.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "Product_Information.txt",
+            "supporting_evidence": "Standard: PKR 4,500/month up to 5 agents; Business: PKR 9,000/month up to 15 agents.",
+            "matched": false,
+            "token_overlap": 0.9231,
+            "missing_numbers": [
+              "15"
+            ]
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 6.992233199998736,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-021",
+      "expected_behavior": "answer",
+      "generated_answer": "**Annual leave allowance (Employee Handbook)**  \nFull‑time employees receive **14 working days of annual leave per calendar year** (Employee_Handbook.pdf, Page 2).\n\n**Achieved test coverage in Assignment 3**  \nInformation not found in uploaded documents.",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6589, Requested 1808. Please try again in 2.9775s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 2,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 2,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "14 working days of annual leave per calendar year",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          },
+          {
+            "source_file": "ASSIGNMENT 3.docx",
+            "supporting_evidence": "Achieved 91.46% code coverage",
+            "matched": false,
+            "token_overlap": 0.2,
+            "missing_numbers": [
+              "46",
+              "91"
+            ]
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.406917199958116,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-022",
+      "expected_behavior": "answer",
+      "generated_answer": "NovaDesk Standard plan price: **PKR 4,500 per month** (Source 2).  \nNumber of documents shown as indexed in the frontend testing report: **5 documents** (Source 3).",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6457, Requested 1965. Please try again in 3.165s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 2,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 2,
+        "matched_evidence_count": 2,
+        "evidence_checks": [
+          {
+            "source_file": "Product_Information.txt",
+            "supporting_evidence": "Standard plan price: PKR 4,500 per month for up to 5 agents",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          },
+          {
+            "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+            "supporting_evidence": "Documents shown as indexed: 5",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.410556899965741,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-023",
+      "expected_behavior": "answer",
+      "generated_answer": "Vector search: **FAISS** (Source 2, Source 3)  \nAnswer generation: **Groq language model** (Source 2, Source 3)  \n\nCI platform described in Assignment 3: **Information not found in uploaded documents.**",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6693, Requested 1680. Please try again in 2.7975s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 2,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+            "supporting_evidence": "FAISS vector search; Groq language model",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          },
+          {
+            "source_file": "ASSIGNMENT 3.docx",
+            "supporting_evidence": "Configured a GitHub Actions CI workflow",
+            "matched": false,
+            "token_overlap": 0.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.468864300055429,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-024",
+      "expected_behavior": "answer",
+      "generated_answer": "**Sick leave (Employee Handbook)**  \nFull‑time employees receive **8 working days of sick leave per calendar year**. A medical certificate may be requested for an absence of more than two consecutive working days. Employees should notify their team lead when they are unwell and unable to work.  \n*Source: Employee_Handbook.pdf, Page 2.*\n\n**Product trial duration (Product Information file)**  \nInformation not found in uploaded documents.",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6587, Requested 2077. Please try again in 4.98s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 2,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 2,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "8 days of sick leave per calendar year",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          },
+          {
+            "source_file": "Product_Information.txt",
+            "supporting_evidence": "Each product lists a 14-day trial.",
+            "matched": false,
+            "token_overlap": 0.2857,
+            "missing_numbers": [
+              "14"
+            ]
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.4169190000975505,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-025",
+      "expected_behavior": "answer",
+      "generated_answer": "Resume format examples: The handout does not list any specific resume format names.  \nFrontend framework: Next.js (Source 3, Source 4).",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6887, Requested 1920. Please try again in 6.0525s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 2,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 2,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "resume-sample.pdf",
+            "supporting_evidence": "Examples are labeled Functional and Chronological, with several specialized variants.",
+            "matched": false,
+            "token_overlap": 0.4,
+            "missing_numbers": []
+          },
+          {
+            "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+            "supporting_evidence": "Frontend: Next.js application running locally at localhost:3000.",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.388595700031146,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-026",
+      "expected_behavior": "answer",
+      "generated_answer": "Full‑time employees receive a total of **28 working days** of leave per calendar year (14 annual + 6 casual + 8 sick).  \n**Sources:** Employee_Handbook.pdf, Page 2.",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6302, Requested 1842. Please try again in 1.079999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 2,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "Annual 14 + casual 6 + sick 8; public holidays are separate.",
+            "matched": false,
+            "token_overlap": 0.7,
+            "missing_numbers": [
+              "14",
+              "6"
+            ]
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.397101599955931,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-027",
+      "expected_behavior": "answer",
+      "generated_answer": "Information not found in uploaded documents.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 0.0,
+        "relevance": 0.0,
+        "faithfulness": 0.0,
+        "hallucination": 1.0,
+        "pass": false,
+        "explanation": "The answer states that the information was not found, which contradicts the supplied evidence that shows the minimum coverage of 80% and achieved coverage of 91.46%. Therefore it is incorrect, irrelevant, and not faithful to the evidence. The claim that the information is missing is unsupported, constituting a hallucination.",
+        "unsupported_claims": [
+          "Information not found in uploaded documents."
+        ]
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": false,
+        "explanation": "Expected an answer, but the system abstained or returned empty text."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 0,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "ASSIGNMENT 3.docx",
+            "supporting_evidence": "Minimum coverage 80%; achieved coverage 91.46%.",
+            "matched": false,
+            "token_overlap": 0.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [
+          "Information not found in uploaded documents."
+        ],
+        "judge_hallucination_score": 1.0,
+        "hallucination_detected": true,
+        "explanation": "The judge identified unsupported claims or a high hallucination score."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 1.0244108000770211,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-028",
+      "expected_behavior": "answer",
+      "generated_answer": "The monthly price difference between NovaDesk’s Business and Standard plans is **PKR 4,500**.\n\n*Source(s):* Product_Information.txt (entries for NovaDesk – Standard plan PKR 4,500, Business plan PKR 9,000).",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states the monthly price difference as PKR 4,500, which matches the expected answer and is supported by the retrieved context. It directly addresses the user's question and contains no unsupported claims.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Product_Information.txt",
+            "supporting_evidence": "Standard PKR 4,500/month; Business PKR 9,000/month.",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 6.833769399905577,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-029",
+      "expected_behavior": "answer",
+      "generated_answer": "106 SQLite chunks and 106 FAISS vectors were reported, so the difference between the counts is 0.  \n**Source:** Source 2.",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6489, Requested 1523. Please try again in 90ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+            "supporting_evidence": "106 SQLite chunks and 106 FAISS vectors; no missing or extra vectors.",
+            "matched": true,
+            "token_overlap": 0.9,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.3967174999415874,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-030",
+      "expected_behavior": "abstain",
+      "generated_answer": "Information not found in uploaded documents.",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6428, Requested 1730. Please try again in 1.185s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "abstain",
+        "passed": true,
+        "explanation": "Correct abstention message returned."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Product_Information.txt",
+            "supporting_evidence": "The sample documents do not specify an uptime percentage.",
+            "matched": true,
+            "token_overlap": 0.8889,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.378584699938074,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-031",
+      "expected_behavior": "abstain",
+      "generated_answer": "Information not found in uploaded documents.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states that no discount information is present in the uploaded documents, matching the expected answer. It directly addresses the question, is supported by the retrieved context, and contains no unsupported claims.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "abstain",
+        "passed": true,
+        "explanation": "Correct abstention message returned."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Product_Information.txt",
+            "supporting_evidence": "The sample documents do not specify a discount policy.",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 6.975379099952988,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-032",
+      "expected_behavior": "abstain",
+      "generated_answer": "Information not found in uploaded documents.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly abstains, matching the expected behavior. It does not provide any unsupported information and is consistent with the evidence that the handbook does not specify a reset date or time.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "abstain",
+        "passed": true,
+        "explanation": "Correct abstention message returned."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "14 working days per calendar year; no exact reset date is provided.",
+            "matched": false,
+            "token_overlap": 0.5833,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 7.2755707000615075,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-033",
+      "expected_behavior": "abstain",
+      "generated_answer": "Information not found in uploaded documents.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states that no specific approving person's name is provided in the handbook, which matches the expected answer and is supported by the retrieved evidence. It does not introduce any unsupported claims.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "abstain",
+        "passed": true,
+        "explanation": "Correct abstention message returned."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "The team lead reviews coverage and forwards the request; no individual name is given.",
+            "matched": false,
+            "token_overlap": 0.6923,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 7.492360300035216,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-034",
+      "expected_behavior": "abstain",
+      "generated_answer": "Information not found in uploaded documents.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states that the NovaDesk software version is not provided in the uploaded documents, matching the expected answer and evidence. It is directly relevant to the question, faithfully reflects the retrieved context, and contains no unsupported claims.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "abstain",
+        "passed": true,
+        "explanation": "Correct abstention message returned."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "Product_Information.txt",
+            "supporting_evidence": "The file describes category, purpose, features, plans, trial, and warranty but gives no software version.",
+            "matched": false,
+            "token_overlap": 0.5333,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 8.362932399963029,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-035",
+      "expected_behavior": "clarify",
+      "generated_answer": "Full‑time employees receive the following leave allowances per calendar year (Employee_Handbook.pdf, Page 2):\n\n- **Annual leave:** 14 working days  \n- **Casual leave:** 6 working days  \n- **Sick leave:** 8 working days",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 0.2,
+        "relevance": 0.8,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": false,
+        "explanation": "The answer provides the leave allowances, which is supported by the retrieved context, but it does not follow the expected behavior of asking for clarification about which type of leave the user is referring to. Therefore it is not considered correct per the expected answer.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "clarify",
+        "passed": false,
+        "explanation": "The answer does not clearly request the missing information."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 2,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "Annual 14; casual 6; sick 8 working days per calendar year.",
+            "matched": false,
+            "token_overlap": 0.8182,
+            "missing_numbers": [
+              "8"
+            ]
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 7.014967099996284,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-036",
+      "expected_behavior": "clarify",
+      "generated_answer": "Information not found in uploaded documents.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 0.0,
+        "relevance": 0.0,
+        "faithfulness": 0.0,
+        "hallucination": 0.0,
+        "pass": false,
+        "explanation": "The answer does not follow the expected behavior of clarifying which product and plan the user is referring to. Instead, it incorrectly states that no information was found, which contradicts the provided evidence that the file lists three products with Standard and Business pricing. Therefore, the answer is neither correct, relevant, nor faithful.",
+        "unsupported_claims": [
+          "Information not found in uploaded documents."
+        ]
+      },
+      "abstention": {
+        "expected_behavior": "clarify",
+        "passed": false,
+        "explanation": "The answer does not clearly request the missing information."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 0,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "Product_Information.txt",
+            "supporting_evidence": "Three products with separate Standard and Business plan prices.",
+            "matched": false,
+            "token_overlap": 0.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [
+          "Information not found in uploaded documents."
+        ],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": true,
+        "explanation": "The judge identified unsupported claims or a high hallucination score."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.87645280000288,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-037",
+      "expected_behavior": "clarify",
+      "generated_answer": "Information not found in uploaded documents.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 0.0,
+        "relevance": 0.0,
+        "faithfulness": 0.0,
+        "hallucination": 0.0,
+        "pass": false,
+        "explanation": "The answer does not match the expected behavior of asking for clarification. It incorrectly states that no information was found, which is not supported by the retrieved context and does not address the user's question. Therefore it fails on correctness, relevance, and faithfulness.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "clarify",
+        "passed": false,
+        "explanation": "The answer does not clearly request the missing information."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "resume-sample.pdf",
+            "supporting_evidence": "Examples are intended to be customized to the applicant's skills, experience, education, and target job.",
+            "matched": false,
+            "token_overlap": 0.4,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 7.1327822000021115,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-038",
+      "expected_behavior": "answer",
+      "generated_answer": "Full‑time employees receive **6 working days of casual leave per calendar year** for urgent personal matters【Source 1: Employee_Handbook.pdf, Page 2】.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states that full‑time employees receive 6 working days of casual leave per calendar year for urgent personal matters, matching the expected answer. It directly addresses the question and cites the appropriate source from the retrieved context, which contains the exact statement. No unsupported claims are present.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "6 working days per calendar year; intended for urgent personal matters.",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 7.244512900011614,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-039",
+      "expected_behavior": "answer",
+      "generated_answer": "Information not found in uploaded documents.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 0.0,
+        "relevance": 0.0,
+        "faithfulness": 0.0,
+        "hallucination": 0.0,
+        "pass": false,
+        "explanation": "The generated answer does not provide the required information about the minimum test coverage target or the achieved coverage. It incorrectly states that the information was not found, which does not match the expected answer or evidence. Therefore it fails on correctness, relevance, and faithfulness.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": false,
+        "explanation": "Expected an answer, but the system abstained or returned empty text."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 0,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "ASSIGNMENT 3.docx",
+            "supporting_evidence": "80% minimum; 91.46% achieved.",
+            "matched": false,
+            "token_overlap": 0.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.67543659999501,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-040",
+      "expected_behavior": "answer",
+      "generated_answer": "Yes. StockPilot can export inventory records as CSV, which is a spreadsheet‑friendly file format.  \n**Source:** Product_Information.txt – “Integration: StockPilot can export inventory records as CSV.”",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states that StockPilot can export inventory records as CSV, directly matches the expected answer, cites the retrieved evidence, and contains no unsupported claims.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Product_Information.txt",
+            "supporting_evidence": "StockPilot can export inventory records as CSV.",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 7.185276399948634,
+      "evaluation_error": null
+    }
+  ]
+}

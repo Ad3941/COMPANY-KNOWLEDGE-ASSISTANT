@@ -1,0 +1,41 @@
+﻿id,expected_behavior,generated_answer,judge_status,judge_error,correctness,relevance,faithfulness,hallucination_score,judge_pass,abstention_pass,citation_pass,hallucination_detected,overall_passed,evaluation_latency_seconds,evaluation_error
+GOLD-001,answer,"The standard office hours at TechNova Solutions are **Monday to Friday, 9:00 AM to 5:00 PM**【Source 1: Employee_Handbook.pdf, Page 1】.",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,0.7875654000090435,
+GOLD-002,answer,,Daily quota exhausted,,,,,,,,,,False,0.0,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+GOLD-003,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-004,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-005,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-006,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-007,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-008,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-009,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-010,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-011,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-012,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-013,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-014,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-015,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-016,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-017,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-018,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-019,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-020,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-021,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-022,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-023,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-024,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-025,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-026,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-027,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-028,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-029,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-030,abstain,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-031,abstain,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-032,abstain,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-033,abstain,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-034,abstain,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-035,clarify,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-036,clarify,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-037,clarify,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-038,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-039,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.
+GOLD-040,answer,,Skipped - daily quota exhausted,,,,,,,,,,False,0.0,Groq daily request quota exhausted.

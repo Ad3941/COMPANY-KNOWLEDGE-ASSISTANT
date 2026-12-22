@@ -1,0 +1,29 @@
+{
+  "valid": true,
+  "dataset_name": "Company Knowledge Assistant RAG Golden Dataset",
+  "version": "1.0",
+  "total_cases": 40,
+  "category_counts": {
+    "ambiguous": 3,
+    "contextual": 6,
+    "multi_chunk": 6,
+    "multi_document": 5,
+    "numerical": 4,
+    "paraphrased": 3,
+    "simple_factual": 8,
+    "unanswerable": 5
+  },
+  "behaviour_counts": {
+    "abstain": 5,
+    "answer": 32,
+    "clarify": 3
+  },
+  "evidence_entries": 45,
+  "source_document_ids": [
+    10,
+    11,
+    12,
+    13,
+    14
+  ]
+}

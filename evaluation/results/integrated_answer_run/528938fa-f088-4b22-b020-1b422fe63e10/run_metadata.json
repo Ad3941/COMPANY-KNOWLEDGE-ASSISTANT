@@ -1,0 +1,39 @@
+{
+  "run_id": "528938fa-f088-4b22-b020-1b422fe63e10",
+  "execution_date": "2026-12-22T09:48:21.976337+00:00",
+  "dataset_name": "Company Knowledge Assistant RAG Golden Dataset",
+  "dataset_version": "1.0",
+  "dataset_validation": {
+    "valid": true,
+    "total_cases": 40,
+    "category_counts": {
+      "ambiguous": 3,
+      "contextual": 6,
+      "multi_chunk": 6,
+      "multi_document": 5,
+      "numerical": 4,
+      "paraphrased": 3,
+      "simple_factual": 8,
+      "unanswerable": 5
+    },
+    "behaviour_counts": {
+      "abstain": 5,
+      "answer": 32,
+      "clarify": 3
+    },
+    "evidence_entries": 45
+  },
+  "git_commit": "a4f742ea257badc4e692e9d9eae0f70beb72b960",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "llm_model": "openai/gpt-oss-20b",
+  "top_k": 8,
+  "similarity_threshold": 0.4,
+  "search_limit": 113,
+  "allowed_document_ids": [
+    10,
+    11,
+    12,
+    13,
+    14
+  ]
+}

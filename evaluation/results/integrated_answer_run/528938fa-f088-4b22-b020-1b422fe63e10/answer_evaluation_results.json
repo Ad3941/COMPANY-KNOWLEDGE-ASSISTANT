@@ -1,0 +1,1508 @@
+{
+  "metadata": {
+    "run_id": "528938fa-f088-4b22-b020-1b422fe63e10",
+    "execution_date": "2026-12-22T09:48:21.976337+00:00",
+    "dataset_name": "Company Knowledge Assistant RAG Golden Dataset",
+    "dataset_version": "1.0",
+    "dataset_validation": {
+      "valid": true,
+      "total_cases": 40,
+      "category_counts": {
+        "ambiguous": 3,
+        "contextual": 6,
+        "multi_chunk": 6,
+        "multi_document": 5,
+        "numerical": 4,
+        "paraphrased": 3,
+        "simple_factual": 8,
+        "unanswerable": 5
+      },
+      "behaviour_counts": {
+        "abstain": 5,
+        "answer": 32,
+        "clarify": 3
+      },
+      "evidence_entries": 45
+    },
+    "git_commit": "a4f742ea257badc4e692e9d9eae0f70beb72b960",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "llm_model": "openai/gpt-oss-20b",
+    "top_k": 8,
+    "similarity_threshold": 0.4,
+    "search_limit": 113,
+    "allowed_document_ids": [
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "results": [
+    {
+      "id": "GOLD-001",
+      "expected_behavior": "answer",
+      "generated_answer": "The standard office hours at TechNova Solutions are **Monday to Friday, 9:00 AM to 5:00 PM**【Source 1: Employee_Handbook.pdf, Page 1】.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states the standard office hours as Monday to Friday, 9:00 AM to 5:00 PM, matching the expected answer and the evidence from the Employee Handbook. It directly addresses the user's question and cites the appropriate source, with no unsupported claims.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 2,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "Monday to Friday, 9:00 AM to 5:00 PM",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 0.7368366000009701,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-002",
+      "expected_behavior": "answer",
+      "generated_answer": "Full‑time employees receive **6 working days of casual leave per calendar year**【Source 1: Employee_Handbook.pdf, Page 2】.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states that full‑time employees receive 6 working days of casual leave per calendar year, which matches the expected answer and the evidence from Employee_Handbook.pdf. It directly addresses the user's question and cites the appropriate source, so it is fully faithful and contains no unsupported claims.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 2,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "6 working days of casual leave per calendar year",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 0.6077059999806806,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-003",
+      "expected_behavior": "answer",
+      "generated_answer": "The email address is **hr@technova.example**【Source 1: Employee_Handbook.pdf, Page 3】.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states the email address hr@technova.example, directly addresses the question, and cites the retrieved context that contains the same information. No unsupported claims are present.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "hr@technova.example",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 0.659527099924162,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-004",
+      "expected_behavior": "answer",
+      "generated_answer": "The standard monthly price of StockPilot is **PKR 3,500 per month** (up to 3 users).  \n*Source: Product_Information.txt – Source 1*",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states the standard monthly price of StockPilot as PKR 3,500 per month for up to 3 users, matching the expected answer and the evidence from the retrieved context. It directly addresses the question, is fully supported by the provided evidence, and contains no unsupported claims.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Product_Information.txt",
+            "supporting_evidence": "Standard plan price: PKR 3,500 per month for up to 3 users",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 0.5748718999093398,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-005",
+      "expected_behavior": "answer",
+      "generated_answer": "Information not found in uploaded documents.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 0.0,
+        "relevance": 0.0,
+        "faithfulness": 0.0,
+        "hallucination": 0.0,
+        "pass": false,
+        "explanation": "The answer does not provide the expected information that Ruff was used for static linting, and it incorrectly states that no information was found. It fails to address the question, is not correct, not faithful to the expected evidence, and does not contain hallucinated content.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": false,
+        "explanation": "Expected an answer, but the system abstained or returned empty text."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 0,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "ASSIGNMENT 3.docx",
+            "supporting_evidence": "Resolved all Ruff static analysis warnings",
+            "matched": false,
+            "token_overlap": 0.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 0.6083980000112206,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-006",
+      "expected_behavior": "answer",
+      "generated_answer": null,
+      "judge_status": "Not executed - generation failed",
+      "judge_error": null,
+      "judge": null,
+      "abstention": null,
+      "citations": null,
+      "hallucinations": null,
+      "overall_passed": false,
+      "evaluation_latency_seconds": 0.0,
+      "evaluation_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6436, Requested 1597. Please try again in 247.5ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "id": "GOLD-007",
+      "expected_behavior": "answer",
+      "generated_answer": "The batch inference endpoint implemented in Assignment 3 was **POST /predict/batch**【Source 1】.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states the batch inference endpoint as POST /predict/batch, which matches the expected answer and is directly supported by the retrieved context. No unsupported claims are present.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "ASSIGNMENT 3.docx",
+            "supporting_evidence": "Batch Inference Endpoint (POST /predict/batch)",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 2.8261661999858916,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-008",
+      "expected_behavior": "answer",
+      "generated_answer": null,
+      "judge_status": "Not executed - generation failed",
+      "judge_error": null,
+      "judge": null,
+      "abstention": null,
+      "citations": null,
+      "hallucinations": null,
+      "overall_passed": false,
+      "evaluation_latency_seconds": 0.0,
+      "evaluation_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6968, Requested 1223. Please try again in 1.4325s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "id": "GOLD-009",
+      "expected_behavior": "answer",
+      "generated_answer": "An employee may start later than 9:00 AM if the team lead approves a flexible start time **between 8:00 AM and 10:00 AM**, provided that **team coverage is maintained**.  \n*Source: Employee_Handbook.pdf, Page 1.*",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7051, Requested 1290. Please try again in 2.5575s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "Team leads may approve flexible start times between 8:00 AM and 10:00 AM when team coverage is maintained.",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.407135099987499,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-010",
+      "expected_behavior": "answer",
+      "generated_answer": "Employees should notify their team lead as soon as possible if they expect to arrive late or cannot attend work.  \n**Source:** Employee_Handbook.pdf, Page 1.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states that employees should notify their team lead as soon as possible if they expect to arrive late or cannot attend work, which matches the expected answer and the evidence from the handbook. It directly addresses the question, cites the correct source, and contains no unsupported claims.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "Employees should notify their team lead as soon as possible if they expect to arrive late or cannot attend work.",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 6.618093900033273,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-011",
+      "expected_behavior": "answer",
+      "generated_answer": "A leave request is officially approved only after the employee receives confirmation in the portal or by company email.  \nThe process is: the employee submits the request to their team lead via the internal HR portal; the team lead reviews coverage and forwards the request for HR recording; the request is not considered approved until the employee receives the confirmation.  \n\nSource: Employee_Handbook.pdf, Page 3.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer accurately reproduces the handbook’s leave approval process, matches the expected answer, cites the correct source, and contains no unsupported claims.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "Team lead reviews coverage and forwards the request for HR recording; approval is not final until confirmation is received in the portal or by company email.",
+            "matched": true,
+            "token_overlap": 0.7917,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 6.768408300005831,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-012",
+      "expected_behavior": "answer",
+      "generated_answer": "The report states that when the question **“What is RAG?”** was tested, the system returned the answer **“Information not found in uploaded documents.”** The source panel still displayed a reference to the document *AI, ML, DL & RAG* (though the answer indicated no relevant content). This behavior is noted as an open test issue.  \n\n**Source:** Company_Knowledge_Assistant_Frontend_Test_Report.docx (Section 5, Test 6).",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 0.6,
+        "relevance": 0.9,
+        "faithfulness": 0.9,
+        "hallucination": 0.1,
+        "pass": false,
+        "explanation": "The answer correctly reports the assistant’s response and notes the source panel reference, matching the retrieved context. However, it omits the specific page number (page 2) and the report’s explicit status of \"NOT PASSED\" and recommendation to investigate retrieval/threshold behavior, which are required by the expected answer. Thus it is partially correct but not fully compliant.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+            "supporting_evidence": "Observed answer was the not-found message; source panel showed the technical briefing; status was NOT PASSED â€” investigate retrieval/threshold behavior.",
+            "matched": false,
+            "token_overlap": 0.5,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.1,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 7.6537912000203505,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-013",
+      "expected_behavior": "answer",
+      "generated_answer": "The purpose of the frontend UI testing was to verify that:\n\n* Documents uploaded through the user interface were indexed.  \n* Questions could retrieve relevant document content.  \n* Answers displayed source references.  \n* Conversations appeared in the Chat History.  \n\n(Source: *Company_Knowledge_Assistant_Frontend_Test_Report.docx*)",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6616, Requested 1608. Please try again in 1.68s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+            "supporting_evidence": "Verify document indexing, relevant retrieval, source references, and Chat History.",
+            "matched": true,
+            "token_overlap": 0.8,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.38245769997593,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-014",
+      "expected_behavior": "answer",
+      "generated_answer": "The handout warns against using online resume wizards or templates, saying they can be hard to work with, may not showcase you in the best light, and employers can easily spot them. It recommends instead creating a simple MS Word document, following the examples in the handout.  \n\n*Source: resume‑sample.pdf, Page 1*",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer accurately reflects the advice in the handout, directly addresses the question, and is fully supported by the retrieved context. No unsupported claims are present.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": false,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [
+          "sample.pdf"
+        ],
+        "explanation": "Invalid source metadata or an unsupported source reference was detected."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "resume-sample.pdf",
+            "supporting_evidence": "Avoid resume wizards/templates; create a simple MS Word document like the examples.",
+            "matched": true,
+            "token_overlap": 0.9231,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.975499000051059,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-015",
+      "expected_behavior": "answer",
+      "generated_answer": "**Full‑time employee leave allowances**\n\n| Leave type | Annual amount | Source |\n|------------|---------------|--------|\n| Annual leave | 14 working days per calendar year | Employee_Handbook.pdf, Page 2 |\n| Casual leave | 6 working days per calendar year | Employee_Handbook.pdf, Page 2 |\n| Sick leave | 8 working days per calendar year | Employee_Handbook.pdf, Page 2 |\n\nThese figures are taken directly from the Employee Handbook (Page 2).",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6465, Requested 1722. Please try again in 1.4025s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 2,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "Annual leave: 14 working days; casual leave: 6 working days; sick leave: 8 working days.",
+            "matched": false,
+            "token_overlap": 0.7778,
+            "missing_numbers": [
+              "8"
+            ]
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.385569300036877,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-016",
+      "expected_behavior": "answer",
+      "generated_answer": "**Leave‑request process (Employee Handbook, Page 3)**  \n\n1. **Submission** – The employee submits a leave request through the internal HR portal.  \n2. **Team‑lead review** – The team lead reviews coverage and forwards the request to HR for recording.  \n3. **Approval & confirmation** – The request is not considered approved until the employee receives confirmation, either in the portal or via company email.  \n\n*Source: Employee_Handbook.pdf, Page 3.*",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer accurately reproduces the expected leave‑request process, directly addresses the question, and cites the correct source from the retrieved context. No unsupported claims are present.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "Submit through internal HR portal; team lead reviews coverage and forwards for HR recording; approval requires confirmation.",
+            "matched": true,
+            "token_overlap": 0.9375,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 6.697106000036001,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-017",
+      "expected_behavior": "answer",
+      "generated_answer": "**Successful Q&A results (frontend test report)**  \n- **Test 1 – Employee annual leave**  \n  - Question: “How many annual leave days are provided to employees?”  \n  - Result: **PASS**  \n  - Observed answer: **14 working days of annual leave per calendar year** (source: *Employee_Handbook.pdf*, Page 2).  \n  - *Source: Company_Knowledge_Assistant_Frontend_Test_Report.docx (Source 1)*  \n\n**Unresolved issue**  \n- A **“not‑found” message** was displayed while still showing a source entry. This behavior is an open test issue and was not considered a successful answer.  \n  - *Source: Company_Knowledge_Assistant_Frontend_Test_Report.docx (Source 2)*",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 0.1,
+        "relevance": 0.2,
+        "faithfulness": 0.2,
+        "hallucination": 0.0,
+        "pass": false,
+        "explanation": "The answer only describes Test 1 and the unresolved not‑found issue, omitting the fact that five document‑grounded Q&A tests passed and that the sixth test was the 'What is RAG?' query. It partially references the retrieved context but fails to fully match the expected answer, so it is not correct or complete. No unsupported claims were made, but the answer is incomplete.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": false,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [
+          "Employee_Handbook.pdf"
+        ],
+        "explanation": "Invalid source metadata or an unsupported source reference was detected."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+            "supporting_evidence": "Tests 1â€“5 marked PASS; Test 6 marked NOT PASSED and requiring investigation.",
+            "matched": false,
+            "token_overlap": 0.4167,
+            "missing_numbers": [
+              "1",
+              "5",
+              "6"
+            ]
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.9331978999543935,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-018",
+      "expected_behavior": "answer",
+      "generated_answer": "**Batch‑inference implementation**\n\n* The `/predict/batch` endpoint was added to `app.py`.  \n* Two Pydantic schemas were defined – `BatchPredictRequest` and `BatchPredictResponse`.  \n  * `BatchPredictRequest` validates that the incoming payload contains a non‑empty list of feature vectors.  \n  * `BatchPredictResponse` structures the returned predictions.  \n* Inference is performed by off‑loading the vectorized NumPy computation to a bounded `ThreadPoolExecutor`, keeping the request thread free for other work.\n\n**Handling of invalid input**\n\n* The request schema rejects empty lists, causing the endpoint to return an HTTP 400 Bad Request.  \n* If a feature vector has an incorrect dimension, the executor catches the error and the endpoint also returns an HTTP 400 Bad Request.  \n* Unit tests (`test_predict_batch_empty_instances_fails`, `test_predict_batch_invalid_dimension_in_sample`) confirm that these error paths are exercised.\n\n**Sources**\n\n* Source 1: “Implemented BatchPredictRequest and BatchPredictResponse Pydantic schemas in app.py … Offloaded vectorized NumPy inference to a bounded ThreadPoolExecutor while cleanly catching invalid feature dimensions to return HTTP 400 Bad Request errors.”  \n* Source 2: “Added unit tests covering … malformed feature counts … and empty payload validation …”",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6246, Requested 2005. Please try again in 1.8825s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "ASSIGNMENT 3.docx",
+            "supporting_evidence": "BatchPredictRequest/BatchPredictResponse; non-empty lists; bounded ThreadPoolExecutor; invalid feature dimensions return HTTP 400.",
+            "matched": true,
+            "token_overlap": 0.7692,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.384072299930267,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-019",
+      "expected_behavior": "answer",
+      "generated_answer": "Information not found in uploaded documents.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 0.0,
+        "relevance": 0.0,
+        "faithfulness": 0.0,
+        "hallucination": 0.0,
+        "pass": false,
+        "explanation": "The answer does not provide the expected information about Assignment 3. It incorrectly states that no information was found, whereas the expected answer and evidence clearly indicate that the report included 11 tests, Ruff checks passed, and coverage of 91.46% with an 80% minimum gate. Therefore the answer is neither correct, relevant, nor faithful to the supplied evidence.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": false,
+        "explanation": "Expected an answer, but the system abstained or returned empty text."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "ASSIGNMENT 3.docx",
+            "supporting_evidence": "11 tests; Ruff all checks passed; minimum 80% coverage; achieved 91.46%.",
+            "matched": false,
+            "token_overlap": 0.0833,
+            "missing_numbers": [
+              "11",
+              "46",
+              "80",
+              "91"
+            ]
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 7.156091399956495,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-020",
+      "expected_behavior": "answer",
+      "generated_answer": "**NovaDesk – Plan Comparison (per the uploaded documents)**  \n\n| Plan | Monthly Price | Max Agents | Source |\n|------|---------------|------------|--------|\n| Standard | PKR 4,500 | 5 agents | Source 1 |\n| Business | PKR 9,000 | 15 agents | Source 1 |\n\n*Source 2 also lists the Standard plan price (PKR 4,500/month for up to 5 agents) but its Business plan line is incomplete.*",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 1.0,
+        "relevance": 1.0,
+        "faithfulness": 1.0,
+        "hallucination": 0.0,
+        "pass": true,
+        "explanation": "The answer correctly states the monthly price and maximum agents for both NovaDesk Standard and Business plans, matching the expected answer and the evidence from the retrieved context. It directly addresses the user's question and cites the sources appropriately. No unsupported claims or hallucinations are present.",
+        "unsupported_claims": []
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "Product_Information.txt",
+            "supporting_evidence": "Standard: PKR 4,500/month up to 5 agents; Business: PKR 9,000/month up to 15 agents.",
+            "matched": false,
+            "token_overlap": 0.9231,
+            "missing_numbers": [
+              "15"
+            ]
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": 0.0,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": true,
+      "evaluation_latency_seconds": 7.197129299980588,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-021",
+      "expected_behavior": "answer",
+      "generated_answer": "Information not found in uploaded documents.",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6301, Requested 1895. Please try again in 1.47s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": false,
+        "explanation": "Expected an answer, but the system abstained or returned empty text."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 2,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 2,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "14 working days of annual leave per calendar year",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          },
+          {
+            "source_file": "ASSIGNMENT 3.docx",
+            "supporting_evidence": "Achieved 91.46% code coverage",
+            "matched": false,
+            "token_overlap": 0.2,
+            "missing_numbers": [
+              "46",
+              "91"
+            ]
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.396840500063263,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-022",
+      "expected_behavior": "answer",
+      "generated_answer": "**NovaDesk Standard plan price:** PKR 4,500 per month (up to 5 agents) – *Source 2*  \n**Number of documents shown as indexed in the report:** 5 documents – *Source 3*",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6107, Requested 2253. Please try again in 2.699999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 2,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 2,
+        "matched_evidence_count": 2,
+        "evidence_checks": [
+          {
+            "source_file": "Product_Information.txt",
+            "supporting_evidence": "Standard plan price: PKR 4,500 per month for up to 5 agents",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          },
+          {
+            "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+            "supporting_evidence": "Documents shown as indexed: 5",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.466874000034295,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-023",
+      "expected_behavior": "answer",
+      "generated_answer": "Vector search: **FAISS** (Source 2, Source 3)  \nAnswer generation: **Groq** language‑model (Source 2, Source 3)  \n\nCI platform described in Assignment 3: **Information not found in uploaded documents.**",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6665, Requested 1964. Please try again in 4.7175s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 1,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 2,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+            "supporting_evidence": "FAISS vector search; Groq language model",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          },
+          {
+            "source_file": "ASSIGNMENT 3.docx",
+            "supporting_evidence": "Configured a GitHub Actions CI workflow",
+            "matched": false,
+            "token_overlap": 0.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.404290799982846,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-024",
+      "expected_behavior": "answer",
+      "generated_answer": "**Sick leave (Employee Handbook)**  \nFull‑time employees receive **8 working days of sick leave per calendar year**. A medical certificate may be requested for an absence of more than two consecutive working days. Employees should notify their team lead when they are unwell and unable to work.  \n*Source: Employee_Handbook.pdf, Page 2.*\n\n**Product trial duration (Product Information file)**  \nInformation not found in uploaded documents.",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6898, Requested 2373. Please try again in 9.532499999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 2,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 2,
+        "matched_evidence_count": 1,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "8 days of sick leave per calendar year",
+            "matched": true,
+            "token_overlap": 1.0,
+            "missing_numbers": []
+          },
+          {
+            "source_file": "Product_Information.txt",
+            "supporting_evidence": "Each product lists a 14-day trial.",
+            "matched": false,
+            "token_overlap": 0.2857,
+            "missing_numbers": [
+              "14"
+            ]
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.380305700004101,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-025",
+      "expected_behavior": "answer",
+      "generated_answer": null,
+      "judge_status": "Not executed - generation failed",
+      "judge_error": null,
+      "judge": null,
+      "abstention": null,
+      "citations": null,
+      "hallucinations": null,
+      "overall_passed": false,
+      "evaluation_latency_seconds": 0.0,
+      "evaluation_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6717, Requested 1675. Please try again in 2.94s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "id": "GOLD-026",
+      "expected_behavior": "answer",
+      "generated_answer": "Full‑time employees receive a total of **28 working days** of leave per calendar year: 14 days of annual leave, 6 days of casual leave, and 8 days of sick leave【Source 1: Employee_Handbook.pdf, Page 2】【Source 2: Employee_Handbook.pdf, Page 2】.",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6109, Requested 2056. Please try again in 1.2375s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": true,
+        "explanation": "An answer was generated."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 2,
+        "referenced_document_count": 1,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "Employee_Handbook.pdf",
+            "supporting_evidence": "Annual 14 + casual 6 + sick 8; public holidays are separate.",
+            "matched": false,
+            "token_overlap": 0.7,
+            "missing_numbers": [
+              "14",
+              "6"
+            ]
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 6.364325599977747,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-027",
+      "expected_behavior": "answer",
+      "generated_answer": "Information not found in uploaded documents.",
+      "judge_status": "success",
+      "judge_error": null,
+      "judge": {
+        "correctness": 0.0,
+        "relevance": 0.0,
+        "faithfulness": 0.0,
+        "hallucination": 1.0,
+        "pass": false,
+        "explanation": "The answer does not provide the required difference of 11.46 percentage points, fails to address the question, and incorrectly states that the information is missing despite evidence showing it is present. This is unsupported and thus hallucinated.",
+        "unsupported_claims": [
+          "Information not found in uploaded documents."
+        ]
+      },
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": false,
+        "explanation": "Expected an answer, but the system abstained or returned empty text."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 0,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "ASSIGNMENT 3.docx",
+            "supporting_evidence": "Minimum coverage 80%; achieved coverage 91.46%.",
+            "matched": false,
+            "token_overlap": 0.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [
+          "Information not found in uploaded documents."
+        ],
+        "judge_hallucination_score": 1.0,
+        "hallucination_detected": true,
+        "explanation": "The judge identified unsupported claims or a high hallucination score."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 0.6991014999803156,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-028",
+      "expected_behavior": "answer",
+      "generated_answer": null,
+      "judge_status": "Not executed - generation failed",
+      "judge_error": null,
+      "judge": null,
+      "abstention": null,
+      "citations": null,
+      "hallucinations": null,
+      "overall_passed": false,
+      "evaluation_latency_seconds": 0.0,
+      "evaluation_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "id": "GOLD-029",
+      "expected_behavior": "answer",
+      "generated_answer": null,
+      "judge_status": "Not executed - generation failed",
+      "judge_error": null,
+      "judge": null,
+      "abstention": null,
+      "citations": null,
+      "hallucinations": null,
+      "overall_passed": false,
+      "evaluation_latency_seconds": 0.0,
+      "evaluation_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "id": "GOLD-030",
+      "expected_behavior": "abstain",
+      "generated_answer": null,
+      "judge_status": "Not executed - generation failed",
+      "judge_error": null,
+      "judge": null,
+      "abstention": null,
+      "citations": null,
+      "hallucinations": null,
+      "overall_passed": false,
+      "evaluation_latency_seconds": 0.0,
+      "evaluation_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "id": "GOLD-031",
+      "expected_behavior": "abstain",
+      "generated_answer": null,
+      "judge_status": "Not executed - generation failed",
+      "judge_error": null,
+      "judge": null,
+      "abstention": null,
+      "citations": null,
+      "hallucinations": null,
+      "overall_passed": false,
+      "evaluation_latency_seconds": 0.0,
+      "evaluation_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "id": "GOLD-032",
+      "expected_behavior": "abstain",
+      "generated_answer": null,
+      "judge_status": "Not executed - generation failed",
+      "judge_error": null,
+      "judge": null,
+      "abstention": null,
+      "citations": null,
+      "hallucinations": null,
+      "overall_passed": false,
+      "evaluation_latency_seconds": 0.0,
+      "evaluation_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "id": "GOLD-033",
+      "expected_behavior": "abstain",
+      "generated_answer": null,
+      "judge_status": "Not executed - generation failed",
+      "judge_error": null,
+      "judge": null,
+      "abstention": null,
+      "citations": null,
+      "hallucinations": null,
+      "overall_passed": false,
+      "evaluation_latency_seconds": 0.0,
+      "evaluation_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "id": "GOLD-034",
+      "expected_behavior": "abstain",
+      "generated_answer": null,
+      "judge_status": "Not executed - generation failed",
+      "judge_error": null,
+      "judge": null,
+      "abstention": null,
+      "citations": null,
+      "hallucinations": null,
+      "overall_passed": false,
+      "evaluation_latency_seconds": 0.0,
+      "evaluation_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "id": "GOLD-035",
+      "expected_behavior": "clarify",
+      "generated_answer": null,
+      "judge_status": "Not executed - generation failed",
+      "judge_error": null,
+      "judge": null,
+      "abstention": null,
+      "citations": null,
+      "hallucinations": null,
+      "overall_passed": false,
+      "evaluation_latency_seconds": 0.0,
+      "evaluation_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "id": "GOLD-036",
+      "expected_behavior": "clarify",
+      "generated_answer": "Information not found in uploaded documents.",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "clarify",
+        "passed": false,
+        "explanation": "The answer does not clearly request the missing information."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 0,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "Product_Information.txt",
+            "supporting_evidence": "Three products with separate Standard and Business plan prices.",
+            "matched": false,
+            "token_overlap": 0.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 0.1505765999900177,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-037",
+      "expected_behavior": "clarify",
+      "generated_answer": null,
+      "judge_status": "Not executed - generation failed",
+      "judge_error": null,
+      "judge": null,
+      "abstention": null,
+      "citations": null,
+      "hallucinations": null,
+      "overall_passed": false,
+      "evaluation_latency_seconds": 0.0,
+      "evaluation_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "id": "GOLD-038",
+      "expected_behavior": "answer",
+      "generated_answer": null,
+      "judge_status": "Not executed - generation failed",
+      "judge_error": null,
+      "judge": null,
+      "abstention": null,
+      "citations": null,
+      "hallucinations": null,
+      "overall_passed": false,
+      "evaluation_latency_seconds": 0.0,
+      "evaluation_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "id": "GOLD-039",
+      "expected_behavior": "answer",
+      "generated_answer": "Information not found in uploaded documents.",
+      "judge_status": "error",
+      "judge_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "judge": null,
+      "abstention": {
+        "expected_behavior": "answer",
+        "passed": false,
+        "explanation": "Expected an answer, but the system abstained or returned empty text."
+      },
+      "citations": {
+        "passed": true,
+        "metadata_valid": true,
+        "retrieved_source_count": 0,
+        "referenced_document_count": 0,
+        "invalid_source_numbers": [],
+        "invalid_document_references": [],
+        "explanation": "Retrieved source metadata and detected references are valid."
+      },
+      "hallucinations": {
+        "expected_evidence_count": 1,
+        "matched_evidence_count": 0,
+        "evidence_checks": [
+          {
+            "source_file": "ASSIGNMENT 3.docx",
+            "supporting_evidence": "80% minimum; 91.46% achieved.",
+            "matched": false,
+            "token_overlap": 0.0,
+            "missing_numbers": []
+          }
+        ],
+        "unsupported_claims": [],
+        "judge_hallucination_score": null,
+        "hallucination_detected": false,
+        "explanation": "No hallucination was flagged by the judge."
+      },
+      "overall_passed": false,
+      "evaluation_latency_seconds": 0.15215199999511242,
+      "evaluation_error": null
+    },
+    {
+      "id": "GOLD-040",
+      "expected_behavior": "answer",
+      "generated_answer": null,
+      "judge_status": "Not executed - generation failed",
+      "judge_error": null,
+      "judge": null,
+      "abstention": null,
+      "citations": null,
+      "hallucinations": null,
+      "overall_passed": false,
+      "evaluation_latency_seconds": 0.0,
+      "evaluation_error": "Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+    }
+  ]
+}

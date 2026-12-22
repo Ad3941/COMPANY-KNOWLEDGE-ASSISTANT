@@ -1,0 +1,66 @@
+{
+  "metadata": {
+    "run_id": "f92b591a-32a0-4adb-80ae-35bd890f1232",
+    "execution_date": "2026-12-22T09:21:06.196938+00:00",
+    "dataset_name": "Company Knowledge Assistant RAG Golden Dataset",
+    "dataset_version": "1.0",
+    "dataset_validation": {
+      "valid": true,
+      "total_cases": 40,
+      "category_counts": {
+        "ambiguous": 3,
+        "contextual": 6,
+        "multi_chunk": 6,
+        "multi_document": 5,
+        "numerical": 4,
+        "paraphrased": 3,
+        "simple_factual": 8,
+        "unanswerable": 5
+      },
+      "behaviour_counts": {
+        "abstain": 5,
+        "answer": 32,
+        "clarify": 3
+      },
+      "evidence_entries": 45
+    },
+    "git_commit": "a4f742ea257badc4e692e9d9eae0f70beb72b960",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "llm_model": "openai/gpt-oss-20b",
+    "top_k": 8,
+    "similarity_threshold": 0.4,
+    "search_limit": 113,
+    "allowed_document_ids": [
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "metrics": {
+    "total_cases": 40,
+    "overall_passed": 18,
+    "overall_failed": 22,
+    "overall_pass_rate": 0.45,
+    "answerable_cases": 32,
+    "abstain_cases": 5,
+    "clarify_cases": 3,
+    "abstention_accuracy": 1.0,
+    "clarification_accuracy": 0.0,
+    "citation_pass_rate": 0.9,
+    "hallucination_rate": 0.05,
+    "judge_success_count": 28,
+    "judge_error_count": 12,
+    "generation_failure_count": 0,
+    "evaluation_failure_count": 0,
+    "judge_average_scores": {
+      "correctness": 0.7571,
+      "relevance": 0.7786,
+      "faithfulness": 0.7857,
+      "hallucination": 0.0357
+    },
+    "mean_generation_latency_seconds": null,
+    "mean_evaluation_latency_seconds": 6.3697
+  }
+}

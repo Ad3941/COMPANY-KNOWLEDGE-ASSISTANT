@@ -1,0 +1,147 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Company Knowledge Assistant RAG Golden Dataset",
+    "type": "object",
+    "required": [
+        "dataset_name",
+        "version",
+        "created_date",
+        "total_cases",
+        "source_scope",
+        "category_distribution",
+        "schema_notes",
+        "test_cases"
+    ],
+    "properties": {
+        "dataset_name": {
+            "type": "string",
+            "minLength": 1
+        },
+        "version": {
+            "type": [
+                "string",
+                "number"
+            ]
+        },
+        "created_date": {
+            "type": "string",
+            "minLength": 1
+        },
+        "total_cases": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "source_scope": {},
+        "category_distribution": {
+            "type": "object"
+        },
+        "schema_notes": {},
+        "test_cases": {
+            "type": "array",
+            "minItems": 40,
+            "items": {
+                "$ref": "#/$defs/test_case"
+            }
+        }
+    },
+    "$defs": {
+        "evidence": {
+            "type": "object",
+            "required": [
+                "source_file",
+                "location",
+                "supporting_evidence",
+                "current_database_document_id"
+            ],
+            "properties": {
+                "source_file": {
+                    "type": "string",
+                    "enum": [
+                        "Employee_Handbook.pdf",
+                        "Company_Knowledge_Assistant_Frontend_Test_Report.docx",
+                        "ASSIGNMENT 3.docx",
+                        "Product_Information.txt",
+                        "resume-sample.pdf"
+                    ]
+                },
+                "location": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "supporting_evidence": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "current_database_document_id": {
+                    "type": "integer",
+                    "enum": [
+                        10,
+                        11,
+                        12,
+                        13,
+                        14
+                    ]
+                }
+            },
+            "additionalProperties": false
+        },
+        "test_case": {
+            "type": "object",
+            "required": [
+                "id",
+                "category",
+                "question",
+                "expected_behavior",
+                "reference_answer",
+                "evidence",
+                "notes"
+            ],
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "pattern": "^GOLD-[0-9]{3}$"
+                },
+                "category": {
+                    "type": "string",
+                    "enum": [
+                        "simple_factual",
+                        "contextual",
+                        "multi_chunk",
+                        "multi_document",
+                        "numerical",
+                        "unanswerable",
+                        "ambiguous",
+                        "paraphrased"
+                    ]
+                },
+                "question": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "expected_behavior": {
+                    "type": "string",
+                    "enum": [
+                        "answer",
+                        "abstain",
+                        "clarify"
+                    ]
+                },
+                "reference_answer": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "evidence": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "$ref": "#/$defs/evidence"
+                    }
+                },
+                "notes": {
+                    "type": "string"
+                }
+            },
+            "additionalProperties": false
+        }
+    }
+}

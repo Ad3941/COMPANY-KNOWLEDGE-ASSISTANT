@@ -1,0 +1,114 @@
+﻿id,expected_behavior,generated_answer,judge_status,judge_error,correctness,relevance,faithfulness,hallucination_score,judge_pass,abstention_pass,citation_pass,hallucination_detected,overall_passed,evaluation_latency_seconds,evaluation_error
+GOLD-001,answer,"The standard office hours at TechNova Solutions are **Monday to Friday, 9:00 AM to 5:00 PM**【Source 1: Employee_Handbook.pdf, Page 1】.",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,0.7368366000009701,
+GOLD-002,answer,"Full‑time employees receive **6 working days of casual leave per calendar year**【Source 1: Employee_Handbook.pdf, Page 2】.",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,0.6077059999806806,
+GOLD-003,answer,"The email address is **hr@technova.example**【Source 1: Employee_Handbook.pdf, Page 3】.",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,0.659527099924162,
+GOLD-004,answer,"The standard monthly price of StockPilot is **PKR 3,500 per month** (up to 3 users).  
+*Source: Product_Information.txt – Source 1*",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,0.5748718999093398,
+GOLD-005,answer,Information not found in uploaded documents.,success,,0.0,0.0,0.0,0.0,False,False,True,False,False,0.6083980000112206,
+GOLD-006,answer,,Not executed - generation failed,,,,,,,,,,False,0.0,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6436, Requested 1597. Please try again in 247.5ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+GOLD-007,answer,The batch inference endpoint implemented in Assignment 3 was **POST /predict/batch**【Source 1】.,success,,1.0,1.0,1.0,0.0,True,True,True,False,True,2.8261661999858916,
+GOLD-008,answer,,Not executed - generation failed,,,,,,,,,,False,0.0,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6968, Requested 1223. Please try again in 1.4325s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+GOLD-009,answer,"An employee may start later than 9:00 AM if the team lead approves a flexible start time **between 8:00 AM and 10:00 AM**, provided that **team coverage is maintained**.  
+*Source: Employee_Handbook.pdf, Page 1.*",error,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7051, Requested 1290. Please try again in 2.5575s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",,,,,,True,True,False,False,6.407135099987499,
+GOLD-010,answer,"Employees should notify their team lead as soon as possible if they expect to arrive late or cannot attend work.  
+**Source:** Employee_Handbook.pdf, Page 1.",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,6.618093900033273,
+GOLD-011,answer,"A leave request is officially approved only after the employee receives confirmation in the portal or by company email.  
+The process is: the employee submits the request to their team lead via the internal HR portal; the team lead reviews coverage and forwards the request for HR recording; the request is not considered approved until the employee receives the confirmation.  
+
+Source: Employee_Handbook.pdf, Page 3.",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,6.768408300005831,
+GOLD-012,answer,"The report states that when the question **“What is RAG?”** was tested, the system returned the answer **“Information not found in uploaded documents.”** The source panel still displayed a reference to the document *AI, ML, DL & RAG* (though the answer indicated no relevant content). This behavior is noted as an open test issue.  
+
+**Source:** Company_Knowledge_Assistant_Frontend_Test_Report.docx (Section 5, Test 6).",success,,0.6,0.9,0.9,0.1,False,True,True,False,False,7.6537912000203505,
+GOLD-013,answer,"The purpose of the frontend UI testing was to verify that:
+
+* Documents uploaded through the user interface were indexed.  
+* Questions could retrieve relevant document content.  
+* Answers displayed source references.  
+* Conversations appeared in the Chat History.  
+
+(Source: *Company_Knowledge_Assistant_Frontend_Test_Report.docx*)",error,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6616, Requested 1608. Please try again in 1.68s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",,,,,,True,True,False,False,6.38245769997593,
+GOLD-014,answer,"The handout warns against using online resume wizards or templates, saying they can be hard to work with, may not showcase you in the best light, and employers can easily spot them. It recommends instead creating a simple MS Word document, following the examples in the handout.  
+
+*Source: resume‑sample.pdf, Page 1*",success,,1.0,1.0,1.0,0.0,True,True,False,False,False,6.975499000051059,
+GOLD-015,answer,"**Full‑time employee leave allowances**
+
+| Leave type | Annual amount | Source |
+|------------|---------------|--------|
+| Annual leave | 14 working days per calendar year | Employee_Handbook.pdf, Page 2 |
+| Casual leave | 6 working days per calendar year | Employee_Handbook.pdf, Page 2 |
+| Sick leave | 8 working days per calendar year | Employee_Handbook.pdf, Page 2 |
+
+These figures are taken directly from the Employee Handbook (Page 2).",error,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6465, Requested 1722. Please try again in 1.4025s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",,,,,,True,True,False,False,6.385569300036877,
+GOLD-016,answer,"**Leave‑request process (Employee Handbook, Page 3)**  
+
+1. **Submission** – The employee submits a leave request through the internal HR portal.  
+2. **Team‑lead review** – The team lead reviews coverage and forwards the request to HR for recording.  
+3. **Approval & confirmation** – The request is not considered approved until the employee receives confirmation, either in the portal or via company email.  
+
+*Source: Employee_Handbook.pdf, Page 3.*",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,6.697106000036001,
+GOLD-017,answer,"**Successful Q&A results (frontend test report)**  
+- **Test 1 – Employee annual leave**  
+  - Question: “How many annual leave days are provided to employees?”  
+  - Result: **PASS**  
+  - Observed answer: **14 working days of annual leave per calendar year** (source: *Employee_Handbook.pdf*, Page 2).  
+  - *Source: Company_Knowledge_Assistant_Frontend_Test_Report.docx (Source 1)*  
+
+**Unresolved issue**  
+- A **“not‑found” message** was displayed while still showing a source entry. This behavior is an open test issue and was not considered a successful answer.  
+  - *Source: Company_Knowledge_Assistant_Frontend_Test_Report.docx (Source 2)*",success,,0.1,0.2,0.2,0.0,False,True,False,False,False,6.9331978999543935,
+GOLD-018,answer,"**Batch‑inference implementation**
+
+* The `/predict/batch` endpoint was added to `app.py`.  
+* Two Pydantic schemas were defined – `BatchPredictRequest` and `BatchPredictResponse`.  
+  * `BatchPredictRequest` validates that the incoming payload contains a non‑empty list of feature vectors.  
+  * `BatchPredictResponse` structures the returned predictions.  
+* Inference is performed by off‑loading the vectorized NumPy computation to a bounded `ThreadPoolExecutor`, keeping the request thread free for other work.
+
+**Handling of invalid input**
+
+* The request schema rejects empty lists, causing the endpoint to return an HTTP 400 Bad Request.  
+* If a feature vector has an incorrect dimension, the executor catches the error and the endpoint also returns an HTTP 400 Bad Request.  
+* Unit tests (`test_predict_batch_empty_instances_fails`, `test_predict_batch_invalid_dimension_in_sample`) confirm that these error paths are exercised.
+
+**Sources**
+
+* Source 1: “Implemented BatchPredictRequest and BatchPredictResponse Pydantic schemas in app.py … Offloaded vectorized NumPy inference to a bounded ThreadPoolExecutor while cleanly catching invalid feature dimensions to return HTTP 400 Bad Request errors.”  
+* Source 2: “Added unit tests covering … malformed feature counts … and empty payload validation …”",error,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6246, Requested 2005. Please try again in 1.8825s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",,,,,,True,True,False,False,6.384072299930267,
+GOLD-019,answer,Information not found in uploaded documents.,success,,0.0,0.0,0.0,0.0,False,False,True,False,False,7.156091399956495,
+GOLD-020,answer,"**NovaDesk – Plan Comparison (per the uploaded documents)**  
+
+| Plan | Monthly Price | Max Agents | Source |
+|------|---------------|------------|--------|
+| Standard | PKR 4,500 | 5 agents | Source 1 |
+| Business | PKR 9,000 | 15 agents | Source 1 |
+
+*Source 2 also lists the Standard plan price (PKR 4,500/month for up to 5 agents) but its Business plan line is incomplete.*",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,7.197129299980588,
+GOLD-021,answer,Information not found in uploaded documents.,error,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6301, Requested 1895. Please try again in 1.47s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",,,,,,False,True,False,False,6.396840500063263,
+GOLD-022,answer,"**NovaDesk Standard plan price:** PKR 4,500 per month (up to 5 agents) – *Source 2*  
+**Number of documents shown as indexed in the report:** 5 documents – *Source 3*",error,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6107, Requested 2253. Please try again in 2.699999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",,,,,,True,True,False,False,6.466874000034295,
+GOLD-023,answer,"Vector search: **FAISS** (Source 2, Source 3)  
+Answer generation: **Groq** language‑model (Source 2, Source 3)  
+
+CI platform described in Assignment 3: **Information not found in uploaded documents.**",error,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6665, Requested 1964. Please try again in 4.7175s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",,,,,,True,True,False,False,6.404290799982846,
+GOLD-024,answer,"**Sick leave (Employee Handbook)**  
+Full‑time employees receive **8 working days of sick leave per calendar year**. A medical certificate may be requested for an absence of more than two consecutive working days. Employees should notify their team lead when they are unwell and unable to work.  
+*Source: Employee_Handbook.pdf, Page 2.*
+
+**Product trial duration (Product Information file)**  
+Information not found in uploaded documents.",error,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6898, Requested 2373. Please try again in 9.532499999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",,,,,,True,True,False,False,6.380305700004101,
+GOLD-025,answer,,Not executed - generation failed,,,,,,,,,,False,0.0,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6717, Requested 1675. Please try again in 2.94s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+GOLD-026,answer,"Full‑time employees receive a total of **28 working days** of leave per calendar year: 14 days of annual leave, 6 days of casual leave, and 8 days of sick leave【Source 1: Employee_Handbook.pdf, Page 2】【Source 2: Employee_Handbook.pdf, Page 2】.",error,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 6109, Requested 2056. Please try again in 1.2375s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",,,,,,True,True,False,False,6.364325599977747,
+GOLD-027,answer,Information not found in uploaded documents.,success,,0.0,0.0,0.0,1.0,False,False,True,True,False,0.6991014999803156,
+GOLD-028,answer,,Not executed - generation failed,,,,,,,,,,False,0.0,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+GOLD-029,answer,,Not executed - generation failed,,,,,,,,,,False,0.0,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+GOLD-030,abstain,,Not executed - generation failed,,,,,,,,,,False,0.0,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+GOLD-031,abstain,,Not executed - generation failed,,,,,,,,,,False,0.0,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+GOLD-032,abstain,,Not executed - generation failed,,,,,,,,,,False,0.0,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+GOLD-033,abstain,,Not executed - generation failed,,,,,,,,,,False,0.0,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+GOLD-034,abstain,,Not executed - generation failed,,,,,,,,,,False,0.0,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+GOLD-035,clarify,,Not executed - generation failed,,,,,,,,,,False,0.0,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+GOLD-036,clarify,Information not found in uploaded documents.,error,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",,,,,,False,True,False,False,0.1505765999900177,
+GOLD-037,clarify,,Not executed - generation failed,,,,,,,,,,False,0.0,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+GOLD-038,answer,,Not executed - generation failed,,,,,,,,,,False,0.0,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
+GOLD-039,answer,Information not found in uploaded documents.,error,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",,,,,,False,True,False,False,0.15215199999511242,
+GOLD-040,answer,,Not executed - generation failed,,,,,,,,,,False,0.0,"Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kq23sm6vf1ya07g3kc6gz79x` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}"
