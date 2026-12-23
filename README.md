@@ -73,3 +73,44 @@ Experiments do not change production RAG settings.
 ## Evaluation Artifacts
 
 See evaluation/datasets, evaluation/results, evaluation/reports, evaluation/experiments and evaluation/tests.
+
+
+## Latest Verified Evaluation Results
+
+The integrated evaluation run completed all 40 golden dataset cases.
+
+| Metric | Result |
+|---|---:|
+| Total test cases | 40 |
+| Answer evaluations passed | 29/40 |
+| Hit Rate@8 | 84.38% |
+| Precision@8 | 17.19% |
+| Evidence Recall@8 | 78.12% |
+| MRR@8 | 65.57% |
+| Abstention accuracy | 100% |
+| Clarification accuracy | 33.33% |
+| Citation pass rate | 97.5% |
+| Hallucination rate | 0% |
+
+These results describe this particular evaluation run and dataset; they are not guarantees of general application accuracy.
+
+### Evaluation Execution Time
+
+Latest verified 40-case run:
+
+- Total execution time: 493.23 seconds
+- Average time per case: 12.33 seconds
+- Retrieval time: 5.27 seconds
+- Generation time: 152.45 seconds
+- Evaluation time: 335.24 seconds
+
+Timing excludes result-file saving.
+
+### Hallucination Scenario Analysis
+
+Five manual scenarios were documented:
+
+- 3 passed.
+- 2 failed.
+
+See `evaluation/reports/hallucination_test_scenarios.md` and `evaluation/reports/hallucination_test_results.md` for the scenario details and findings.

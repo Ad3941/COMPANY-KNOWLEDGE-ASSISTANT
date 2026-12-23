@@ -1,0 +1,10 @@
+{
+  "total_execution_seconds": 493.2337,
+  "average_seconds_per_case": 12.3308,
+  "retrieval_time_seconds": 5.273,
+  "generation_time_seconds": 152.4506,
+  "evaluation_time_seconds": 335.2407,
+  "other_overhead_seconds": 0.2695,
+  "total_cases": 40,
+  "timing_scope": "Wall-clock time for dataset validation, all case processing, and metric calculation; excludes result-file saving."
+}

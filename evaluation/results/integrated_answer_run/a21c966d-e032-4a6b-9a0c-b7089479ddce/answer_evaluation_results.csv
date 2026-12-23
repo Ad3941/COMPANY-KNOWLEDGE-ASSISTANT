@@ -1,0 +1,161 @@
+﻿id,expected_behavior,generated_answer,judge_status,judge_error,correctness,relevance,faithfulness,hallucination_score,judge_pass,abstention_pass,citation_pass,hallucination_detected,overall_passed,evaluation_latency_seconds,evaluation_error
+GOLD-001,answer,"The standard office schedule is Monday to Friday, 9:00 AM to 5:00 PM.
+
+Source Documents:
+- Employee_Handbook.pdf, Page 1",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,3.494824699999299,
+GOLD-002,answer,"Full-time employees receive 6 working days of casual leave per calendar year.
+
+Source:
+- Employee_Handbook.pdf, Page 2",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,18.57566599999882,
+GOLD-003,answer,"hr@technova.example
+
+Source: Employee_Handbook.pdf, Page 3",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,4.104014700000334,
+GOLD-004,answer,"Based on the provided documents, the standard plan price for StockPilot is PKR 3,500 per month for up to 3 users.
+
+Source used: Source 1 (Product_Information.txt)",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,3.065185700001166,
+GOLD-005,answer,Information not found in uploaded documents.,success,,0.0,1.0,1.0,0.0,False,False,True,False,False,4.266902199999095,
+GOLD-006,answer,"The resume samples handout was published by the Bellevue University Career Services Center.
+
+Source Documents: 
+- `resume-sample.pdf`, Page 1",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,4.733359300000302,
+GOLD-007,answer,"The endpoint implemented for batch inference is `POST /predict/batch`.
+
+Source Documents:
+- ASSIGNMENT 3.docx",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,20.284285899999304,
+GOLD-008,answer,"Based on the provided documents, the frontend testing report stated that all five uploaded documents were shown as indexed.
+
+**Source Documents Used:**
+- Source 1 (Page numbers not provided)
+- Source 2 (Page numbers not provided)
+- Source 4 (Page numbers not provided)",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,51.45166099999915,
+GOLD-009,answer,"Team leads may approve flexible start times between 8:00 AM and 10:00 AM, provided that team coverage is maintained.
+
+Source: Employee_Handbook.pdf, Page 1",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,4.245332999998936,
+GOLD-010,answer,"Based on the provided document, an employee should notify their team lead as soon as possible if they expect to arrive late or cannot attend work.
+
+Source: Employee_Handbook.pdf, Page 1",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,5.020034700000906,
+GOLD-011,answer,"According to the handbook, a leave request is submitted to the team lead through the internal HR portal, who reviews coverage and forwards the request for HR recording. A request is not officially approved until the employee receives confirmation in the portal or by company email.
+
+Source Documents:
+- Employee_Handbook.pdf, Page 3",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,4.53137130000141,
+GOLD-012,answer,"When the question ""What is RAG?"" was tested (Test 6), the observed answer was ""Information not found in uploaded documents,"" and the source panel showed ""AI, ML, DL & RAG"".
+
+Source: Company_Knowledge_Assistant_Frontend_Test_Report.docx (Source 3)",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,5.121634299999641,
+GOLD-013,answer,"Based on the provided document, the purpose was to verify that:
+1. Documents uploaded through the user interface were indexed.
+2. Questions could retrieve relevant document content.
+3. Answers displayed source references.
+4. Conversations appeared in Chat History.
+
+Source: Company_Knowledge_Assistant_Frontend_Test_Report.docx",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,4.805638600000748,
+GOLD-014,answer,"Based on the provided documents, the resume handout advises against using online resume wizards or templates for the following reasons:
+* They can be difficult to work with.
+* They do not allow you to present yourself in the best possible light.
+* Employers can identify them easily.
+
+Instead, it recommends creating your resume as a simple document in MS Word, similar to the examples in the handout.
+
+**Source Documents Used:**
+* resume-sample.pdf, Page 1",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,4.266989699999613,
+GOLD-015,answer,"Based on the provided documents, the leave allowances for full-time employees per calendar year are:
+
+* **Annual leave:** 14 working days (Source 2: Employee_Handbook.pdf, Page 2)
+* **Casual leave:** 6 working days (Source 2: Employee_Handbook.pdf, Page 2)
+* **Sick leave:** 8 working days (Source 1: Employee_Handbook.pdf, Page 2)",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,4.662343399999372,
+GOLD-016,answer,"Based on the provided documents, the leave-request process is as follows:
+
+1. **Submission:** Employees submit leave requests to their team lead through the internal HR portal (Source 2, Page 3).
+2. **Review:** The team lead reviews coverage and forwards the request for HR recording (Source 1, Page 3; Source 2, Page 3).
+3. **Confirmation/Approval:** A request is not approved until the employee receives confirmation in the portal or by company email (Source 1, Page 3; Source 2, Page 3).
+
+**Source Documents Used:**
+* Employee_Handbook.pdf, Page 3",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,4.16656999999941,
+GOLD-017,answer,"Based on the provided documents, the frontend test report's successful Q&A results include:
+* **Test 1 — Employee annual leave:** 
+  * Question: How many annual leave days are provided to employees?
+  * Result: PASS
+  * Observed answer: 14 working days of annual leave per calendar year.
+  * Source shown: Employee_Handbook.pdf, Page 2.
+
+The unresolved issue (open test issue) that remained is:
+* Showing a ""not-found"" message while still displaying a source entry.
+
+**Source Documents Used:**
+* Company_Knowledge_Assistant_Frontend_Test_Report.docx (Sources 1, 2, and 3)",success,,0.9,1.0,1.0,0.0,True,True,False,False,False,3.8209466000007524,
+GOLD-018,answer,"Based on the provided documents, the batch-inference implementation and its handling of invalid input are as follows:
+
+* **Implementation:** `BatchPredictRequest` and `BatchPredictResponse` Pydantic schemas were implemented in `app.py` to validate incoming batches. Vectorized NumPy inference was offloaded to a bounded `ThreadPoolExecutor`. (Source 1)
+* **Handling Invalid Input:** Incoming batches are validated to enforce non-empty lists. Invalid feature dimensions are cleanly caught to return HTTP 400 Bad Request errors. (Sources 1 & 2)
+
+**Source Documents Used:**
+* ASSIGNMENT 3.docx",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,3.936116700000639,
+GOLD-019,answer,Information not found in uploaded documents.,success,,0.0,0.0,1.0,0.0,False,False,True,False,False,21.148989499999516,
+GOLD-020,answer,"Based on the provided documents, here is the comparison of the Standard and Business plans for NovaDesk:
+
+* **Standard Plan:**
+  * **Monthly Price:** PKR 4,500
+  * **Maximum Agents:** Up to 5 agents
+
+* **Business Plan:**
+  * **Monthly Price:** PKR 9,000
+  * **Maximum Agents:** Up to 15 agents
+
+**Source Documents:**
+* Source 1: `Product_Information.txt`
+* Source 2: `Product_Information.txt`",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,4.585220700000718,
+GOLD-021,answer,"- **Annual leave allowance:** Full-time employees receive 14 working days of annual leave per calendar year. (Source: Employee_Handbook.pdf, Page 2)
+- **Achieved test coverage in Assignment 3:** Information not found in uploaded documents.",success,,0.5,1.0,1.0,0.0,False,True,True,False,False,4.124369200000729,
+GOLD-022,answer,"According to the product information, the NovaDesk Standard plan price is PKR 4,500 per month (Source 2). According to the frontend testing report, the supplied UI screenshot showed a total of five indexed documents (Source 3).
+
+**Sources:**
+- Source 2 (Product_Information.txt)
+- Source 3 (Company_Knowledge_Assistant_Frontend_Test_Report.docx)",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,4.589434499999697,
+GOLD-023,answer,Information not found in uploaded documents.,success,,0.0,0.0,1.0,0.0,False,False,True,False,False,4.701815899999929,
+GOLD-024,answer,"Based on the Employee_Handbook.pdf (Page 2), full-time employees receive 8 working days of sick leave per calendar year. A medical certificate may be requested for an absence of more than two consecutive working days, and employees should notify their team lead when they are unwell and unable to work. 
+
+Regarding the product trial duration, information is not found in uploaded documents.
+
+Sources used:
+- Employee_Handbook.pdf, Page 2",success,,0.5,0.8,1.0,0.0,False,True,True,False,False,4.558154499998636,
+GOLD-025,answer,Information not found in uploaded documents.,success,,0.0,0.0,1.0,0.0,False,False,True,False,False,4.440114600000015,
+GOLD-026,answer,"Based on the provided documents, a full-time employee receives:
+- 14 working days of annual leave per calendar year (Source 1, Page 2)
+- 6 working days of casual leave per calendar year (Source 1, Page 2)
+- 8 working days of sick leave per calendar year (Source 2, Page 2)
+
+In total, this equals 28 working days of leave per calendar year.
+
+**Source Documents Used:**
+- `Employee_Handbook.pdf`, Page 2",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,4.46211029999904,
+GOLD-027,answer,Information not found in uploaded documents.,success,,0.0,0.0,1.0,0.0,False,False,True,False,False,4.461165400000027,
+GOLD-028,answer,"Based on the provided documents:
+
+* **NovaDesk Business plan price:** PKR 9,000 per month (Source 1 and Source 3)
+* **NovaDesk Standard plan price:** PKR 4,500 per month (Source 3)
+
+The monthly price difference is **PKR 4,500** (PKR 9,000 - PKR 4,500).
+
+**Source Documents Used:**
+* Source 1 (Product_Information.txt)
+* Source 3 (Product_Information.txt)",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,4.854128900000433,
+GOLD-029,answer,"Based on the provided documents, a separate backend consistency check reported 106 SQLite chunks and 106 FAISS vectors. There was no difference between those counts (no missing or extra vectors).
+
+Source: Company_Knowledge_Assistant_Frontend_Test_Report.docx",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,4.092988700000205,
+GOLD-030,abstain,Information not found in uploaded documents.,success,,1.0,1.0,1.0,0.0,True,True,True,False,True,4.504795799999556,
+GOLD-031,abstain,Information not found in uploaded documents.,success,,1.0,1.0,1.0,0.0,True,True,True,False,True,4.84157580000101,
+GOLD-032,abstain,Information not found in uploaded documents.,success,,1.0,1.0,1.0,0.0,True,True,True,False,True,5.29918490000091,
+GOLD-033,abstain,Information not found in uploaded documents.,success,,1.0,1.0,1.0,0.0,True,True,True,False,True,51.9576734000002,
+GOLD-034,abstain,Information not found in uploaded documents.,success,,1.0,1.0,1.0,0.0,True,True,True,False,True,4.612146699999357,
+GOLD-035,clarify,"The question is ambiguous because ""leave"" can refer to annual leave, casual leave, sick leave, or public holidays. Which type of leave are you asking about?",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,4.282212999998592,
+GOLD-036,clarify,Information not found in uploaded documents.,success,,0.5,0.5,1.0,0.0,False,False,True,False,False,4.222931899999821,
+GOLD-037,clarify,Information not found in uploaded documents.,success,,0.0,0.3,1.0,0.0,False,False,True,False,False,20.80207580000024,
+GOLD-038,answer,"Full-time employees receive 6 working days of casual leave per calendar year.
+
+Source: Employee_Handbook.pdf, Page 2",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,4.563704500000313,
+GOLD-039,answer,Information not found in uploaded documents.,success,,0.0,0.0,1.0,0.0,False,False,True,False,False,4.590819899998678,
+GOLD-040,answer,"Yes, StockPilot allows customers to export inventory records as a CSV file, which is a spreadsheet-friendly format.
+
+Sources used:
+- Source 1: Product_Information.txt
+- Source 2: Product_Information.txt
+- Source 3: Product_Information.txt",success,,1.0,1.0,1.0,0.0,True,True,True,False,True,4.992159000001266,

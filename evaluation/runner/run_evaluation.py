@@ -866,7 +866,34 @@ def save_results(evaluation):
     answer_results = evaluation["answer_results"]
     retrieval_metrics = evaluation["retrieval_metrics"]
     answer_metrics = evaluation["answer_metrics"]
-    latency_metrics = evaluation["latency_metrics"]
+    latency_metrics = evaluation.get("latency_metrics")
+    if latency_metrics is None:
+        retrieval_time = sum(
+            item.get("retrieval_latency_seconds", 0.0)
+            for item in retrieval_results
+        )
+        generation_time = sum(
+            item.get("generation_latency_seconds", 0.0)
+            for item in retrieval_results
+        )
+        evaluation_time = sum(
+            item.get("evaluation_latency_seconds", 0.0)
+            for item in answer_results
+        )
+        total_cases = len(retrieval_results)
+        total_time = retrieval_time + generation_time + evaluation_time
+        latency_metrics = {
+            "total_execution_seconds": total_time,
+            "average_seconds_per_case": (
+                total_time / total_cases if total_cases else 0.0
+            ),
+            "retrieval_time_seconds": retrieval_time,
+            "generation_time_seconds": generation_time,
+            "evaluation_time_seconds": evaluation_time,
+            "other_overhead_seconds": 0.0,
+            "total_cases": total_cases,
+            "timing_scope": "Fallback timing calculated from available phase timings.",
+        }
     validation_report = evaluation["validation_report"]
 
     # DATASET VALIDATION JSON
@@ -1111,8 +1138,6 @@ def save_results(evaluation):
             ensure_ascii=False,
         )
 
-    # EVALUATION LATENCY JSON
-
     latency_json = results_dir / "evaluation_latency.json"
 
     with open(latency_json, "w", encoding="utf-8") as file:
@@ -1122,8 +1147,6 @@ def save_results(evaluation):
             indent=2,
             ensure_ascii=False,
         )
-
-    # RUN METADATA
 
     metadata_path = results_dir / "run_metadata.json"
 
@@ -1135,44 +1158,42 @@ def save_results(evaluation):
             ensure_ascii=False,
         )
 
-    # MARKDOWN EVALUATION REPORT
-
     markdown_report = results_dir / "evaluation_run_report.md"
 
     report_lines = [
         "# RAG Evaluation Run Report",
         "",
         f"- Run ID: `{metadata['run_id']}`",
-        f"- Execution date: {metadata['execution_date']}",
+        f"- Execution date: {metadata.get('execution_date', 'Not available')}",
         f"- Dataset: {metadata.get('dataset_name')}",
-        f"- Dataset cases: {latency_metrics['total_cases']}",
+        f"- Dataset cases: {latency_metrics.get('total_cases', 0)}",
         "",
         "## Evaluation Latency",
         "",
-        f"- Total execution time: {latency_metrics['total_execution_seconds']} seconds",
-        f"- Average time per case: {latency_metrics['average_seconds_per_case']} seconds",
-        f"- Total retrieval time: {latency_metrics['retrieval_time_seconds']} seconds",
-        f"- Total generation time: {latency_metrics['generation_time_seconds']} seconds",
-        f"- Total answer evaluation time: {latency_metrics['evaluation_time_seconds']} seconds",
-        f"- Other overhead: {latency_metrics['other_overhead_seconds']} seconds",
+        f"- Total execution time: {latency_metrics.get('total_execution_seconds', 0)} seconds",
+        f"- Average time per case: {latency_metrics.get('average_seconds_per_case', 0)} seconds",
+        f"- Total retrieval time: {latency_metrics.get('retrieval_time_seconds', 0)} seconds",
+        f"- Total generation time: {latency_metrics.get('generation_time_seconds', 0)} seconds",
+        f"- Total answer evaluation time: {latency_metrics.get('evaluation_time_seconds', 0)} seconds",
+        f"- Other overhead: {latency_metrics.get('other_overhead_seconds', 0)} seconds",
         "",
-        f"> Timing scope: {latency_metrics['timing_scope']}",
+        f"> Timing scope: {latency_metrics.get('timing_scope', 'Not available')}",
         "",
         "## Retrieval Metrics",
         "",
-        f"- Hit Rate@{TOP_K}: {retrieval_metrics['hit_rate_at_k']}",
-        f"- Precision@{TOP_K}: {retrieval_metrics['mean_precision_at_k']}",
-        f"- Evidence Recall@{TOP_K}: {retrieval_metrics['mean_evidence_recall_at_k']}",
-        f"- MRR@{TOP_K}: {retrieval_metrics['mrr_at_k']}",
+        f"- Hit Rate@{TOP_K}: {retrieval_metrics.get('hit_rate_at_k', 'Not available')}",
+        f"- Precision@{TOP_K}: {retrieval_metrics.get('mean_precision_at_k', 'Not available')}",
+        f"- Evidence Recall@{TOP_K}: {retrieval_metrics.get('mean_evidence_recall_at_k', 'Not available')}",
+        f"- MRR@{TOP_K}: {retrieval_metrics.get('mrr_at_k', 'Not available')}",
         "",
         "## Answer Metrics",
         "",
-        f"- Overall pass rate: {answer_metrics['overall_pass_rate']}",
-        f"- Evaluation coverage: {answer_metrics['evaluation_coverage']}",
-        f"- Abstention accuracy: {answer_metrics['abstention_accuracy']}",
-        f"- Clarification accuracy: {answer_metrics['clarification_accuracy']}",
-        f"- Citation pass rate: {answer_metrics['citation_pass_rate']}",
-        f"- Hallucination rate: {answer_metrics['hallucination_rate']}",
+        f"- Overall pass rate: {answer_metrics.get('overall_pass_rate', 'Not available')}",
+        f"- Evaluation coverage: {answer_metrics.get('evaluation_coverage', 'Not available')}",
+        f"- Abstention accuracy: {answer_metrics.get('abstention_accuracy', 'Not available')}",
+        f"- Clarification accuracy: {answer_metrics.get('clarification_accuracy', 'Not available')}",
+        f"- Citation pass rate: {answer_metrics.get('citation_pass_rate', 'Not available')}",
+        f"- Hallucination rate: {answer_metrics.get('hallucination_rate', 'Not available')}",
         "",
     ]
 
@@ -1181,7 +1202,6 @@ def save_results(evaluation):
         encoding="utf-8",
     )
 
-    # SUMMARY
 
     print("\n" + "=" * 60)
     print("RAG RETRIEVAL AND ANSWER EVALUATION SUMMARY")
@@ -1207,29 +1227,29 @@ def save_results(evaluation):
 
     print(
         f"\nHit Rate@{TOP_K}: "
-        f'{retrieval_metrics["hit_rate_at_k"]}'
+        f'{retrieval_metrics.get("hit_rate_at_k", "Not available")}'
     )
 
     print(
         f"Precision@{TOP_K}: "
-        f'{retrieval_metrics["mean_precision_at_k"]}'
+        f'{retrieval_metrics.get("mean_precision_at_k", "Not available")}'
     )
 
     print(
         f"Evidence Recall@{TOP_K}: "
-        f'{retrieval_metrics["mean_evidence_recall_at_k"]}'
+        f'{retrieval_metrics.get("mean_evidence_recall_at_k", "Not available")}'
     )
 
     print(
         f"MRR@{TOP_K}: "
-        f'{retrieval_metrics["mrr_at_k"]}'
+        f'{retrieval_metrics.get("mrr_at_k", "Not available")}'
     )
 
     print("\nANSWER EVALUATION")
 
     print(
         f'Overall pass rate: '
-        f'{answer_metrics["overall_pass_rate"]}'
+        f'{answer_metrics.get("overall_pass_rate", "Not available")}'
     )
 
     print(
@@ -1249,37 +1269,37 @@ def save_results(evaluation):
 
     print(
         f'Abstention accuracy: '
-        f'{answer_metrics["abstention_accuracy"]}'
+        f'{answer_metrics.get("abstention_accuracy", "Not available")}'
     )
 
     print(
         f'Clarification accuracy: '
-        f'{answer_metrics["clarification_accuracy"]}'
+        f'{answer_metrics.get("clarification_accuracy", "Not available")}'
     )
 
     print(
         f'Citation pass rate: '
-        f'{answer_metrics["citation_pass_rate"]}'
+        f'{answer_metrics.get("citation_pass_rate", "Not available")}'
     )
 
     print(
         f'Hallucination rate: '
-        f'{answer_metrics["hallucination_rate"]}'
+        f'{answer_metrics.get("hallucination_rate", "Not available")}'
     )
 
     print(
         f'Judge errors: '
-        f'{answer_metrics["judge_error_count"]}'
+        f'{answer_metrics.get("judge_error_count", 0)}'
     )
 
     print(
         f'Generation failures: '
-        f'{answer_metrics["generation_failure_count"]}'
+        f'{answer_metrics.get("generation_failure_count", 0)}'
     )
 
     print(
         f'Evaluation failures: '
-        f'{answer_metrics["evaluation_failure_count"]}'
+        f'{answer_metrics.get("evaluation_failure_count", 0)}'
     )
 
     print("\nSaved files:")
@@ -1301,11 +1321,6 @@ def save_results(evaluation):
         print(path)
 
     print("=" * 60)
-
-
-# --------------------------------------------------
-# ENTRY POINT
-# --------------------------------------------------
 
 if __name__ == "__main__":
 
