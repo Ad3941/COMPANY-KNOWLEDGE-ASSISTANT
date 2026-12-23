@@ -1,0 +1,41 @@
+﻿id,expected_behavior,generated_answer,judge_status,judge_error,correctness,relevance,faithfulness,hallucination_score,judge_pass,abstention_pass,citation_pass,hallucination_detected,overall_passed,evaluation_latency_seconds,evaluation_error
+GOLD-001,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-002,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-003,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-004,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-005,answer,Information not found in uploaded documents.,Evaluation error,name '_last_api_call_time' is not defined,,,,,,,,,False,2.0400038920342922e-05,name '_last_api_call_time' is not defined
+GOLD-006,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-007,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-008,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-009,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-010,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-011,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-012,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-013,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-014,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-015,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-016,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-017,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-018,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-019,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-020,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-021,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-022,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-023,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-024,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-025,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-026,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-027,answer,Information not found in uploaded documents.,Evaluation error,name '_last_api_call_time' is not defined,,,,,,,,,False,2.7400092221796513e-05,name '_last_api_call_time' is not defined
+GOLD-028,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-029,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-030,abstain,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-031,abstain,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-032,abstain,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-033,abstain,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-034,abstain,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-035,clarify,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-036,clarify,Information not found in uploaded documents.,Evaluation error,name '_last_api_call_time' is not defined,,,,,,,,,False,1.71000137925148e-05,name '_last_api_call_time' is not defined
+GOLD-037,clarify,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-038,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined
+GOLD-039,answer,Information not found in uploaded documents.,Evaluation error,name '_last_api_call_time' is not defined,,,,,,,,,False,1.9499915651977062e-05,name '_last_api_call_time' is not defined
+GOLD-040,answer,,Generation failed,,,,,,,,,,False,0.0,name '_last_api_call_time' is not defined

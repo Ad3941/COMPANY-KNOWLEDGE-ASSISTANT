@@ -14,6 +14,30 @@ from evaluation.evaluators.hallucination_evaluator import (
 )
 
 
+def is_retryable_gemini_error(exc: Exception) -> bool:
+
+    message = str(exc).lower()
+
+    return any(
+        indicator in message
+        for indicator in (
+            "503",
+            "unavailable",
+            "service unavailable",
+            "429",
+            "rate limit",
+            "rate_limit",
+            "resource_exhausted",
+            "tokens per minute",
+            "tpm",
+            "requests per day",
+            "daily limit",
+            "per_day",
+            "rpd",
+        )
+    )
+
+
 def evaluate_answer(
     case: dict,
     generated_answer: str,
@@ -34,6 +58,7 @@ def evaluate_answer(
     judge_error = None
 
     try:
+
         judge_result = evaluate_answer_with_judge(
             question=case["question"],
             expected_answer=case["reference_answer"],
@@ -44,6 +69,10 @@ def evaluate_answer(
         )
 
     except Exception as exc:
+
+        if is_retryable_gemini_error(exc):
+            raise
+
         judge_error = str(exc)
 
     hallucination_result = evaluate_hallucinations(

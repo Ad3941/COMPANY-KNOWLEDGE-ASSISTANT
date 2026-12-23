@@ -1,0 +1,1199 @@
+{
+  "experiment": "Similarity threshold comparison",
+  "generated_at_utc": "2026-12-22T17:53:04.236839+00:00",
+  "dataset": "evaluation/datasets/rag_golden_dataset_v1.json",
+  "dataset_case_count": 40,
+  "answerable_case_count": 32,
+  "approved_document_ids": [
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "top_k": 5,
+  "search_limit": 113,
+  "thresholds": [
+    0.35,
+    0.4,
+    0.45
+  ],
+  "methodology": {
+    "raw_ranking": "Top-K approved-document candidates before threshold gating.",
+    "threshold_gated": "Top-K approved-document candidates marked as passing the configured similarity threshold.",
+    "production_configuration_changed": false,
+    "answer_generation_used": false
+  },
+  "results": [
+    {
+      "threshold": 0.35,
+      "k": 5,
+      "raw_ranking_metrics": {
+        "hit_rate_at_k": 0.8438,
+        "mean_precision_at_k": 0.2625,
+        "mean_evidence_recall_at_k": 0.7812,
+        "mrr_at_k": 0.6557
+      },
+      "threshold_gated_metrics": {
+        "hit_rate_at_k": 0.7812,
+        "mean_precision_at_k": 0.2375,
+        "mean_evidence_recall_at_k": 0.7188,
+        "mrr_at_k": 0.6182
+      },
+      "coverage": {
+        "answerable_cases": 32,
+        "answerable_cases_with_context": 30,
+        "answerable_coverage": 0.9375,
+        "all_cases": 40,
+        "all_cases_with_context": 38,
+        "all_case_coverage": 0.95
+      },
+      "latency_ms": {
+        "mean": 79.83957250253297,
+        "median": 62.18849995639175
+      },
+      "per_case": [
+        {
+          "id": "GOLD-001",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.7061,
+          "latency_ms": 779.993
+        },
+        {
+          "id": "GOLD-002",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.7873,
+          "latency_ms": 65.107
+        },
+        {
+          "id": "GOLD-003",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 1,
+          "best_similarity_score": 0.583,
+          "latency_ms": 63.532
+        },
+        {
+          "id": "GOLD-004",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.5333,
+          "latency_ms": 63.773
+        },
+        {
+          "id": "GOLD-005",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 0,
+          "best_similarity_score": 0.2636,
+          "latency_ms": 62.562
+        },
+        {
+          "id": "GOLD-006",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.6186,
+          "latency_ms": 64.923
+        },
+        {
+          "id": "GOLD-007",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.5637,
+          "latency_ms": 64.62
+        },
+        {
+          "id": "GOLD-008",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.6186,
+          "latency_ms": 62.73
+        },
+        {
+          "id": "GOLD-009",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.6404,
+          "latency_ms": 67.212
+        },
+        {
+          "id": "GOLD-010",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.5313,
+          "latency_ms": 63.186
+        },
+        {
+          "id": "GOLD-011",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.5549,
+          "latency_ms": 59.242
+        },
+        {
+          "id": "GOLD-012",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.5013,
+          "latency_ms": 60.709
+        },
+        {
+          "id": "GOLD-013",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.6415,
+          "latency_ms": 60.994
+        },
+        {
+          "id": "GOLD-014",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 4,
+          "best_similarity_score": 0.6152,
+          "latency_ms": 60.826
+        },
+        {
+          "id": "GOLD-015",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.6022,
+          "latency_ms": 62.47
+        },
+        {
+          "id": "GOLD-016",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.5248,
+          "latency_ms": 58.179
+        },
+        {
+          "id": "GOLD-017",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.5581,
+          "latency_ms": 63.561
+        },
+        {
+          "id": "GOLD-018",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.5524,
+          "latency_ms": 58.526
+        },
+        {
+          "id": "GOLD-019",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 1,
+          "best_similarity_score": 0.4026,
+          "latency_ms": 61.915
+        },
+        {
+          "id": "GOLD-020",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.7667,
+          "latency_ms": 59.1
+        },
+        {
+          "id": "GOLD-021",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.5193,
+          "latency_ms": 63.615
+        },
+        {
+          "id": "GOLD-022",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.573,
+          "latency_ms": 64.835
+        },
+        {
+          "id": "GOLD-023",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.5689,
+          "latency_ms": 63.009
+        },
+        {
+          "id": "GOLD-024",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.6522,
+          "latency_ms": 64.645
+        },
+        {
+          "id": "GOLD-025",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.6199,
+          "latency_ms": 61.642
+        },
+        {
+          "id": "GOLD-026",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 4,
+          "best_similarity_score": 0.7085,
+          "latency_ms": 63.092
+        },
+        {
+          "id": "GOLD-027",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 0,
+          "best_similarity_score": 0.3124,
+          "latency_ms": 62.622
+        },
+        {
+          "id": "GOLD-028",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.6665,
+          "latency_ms": 59.811
+        },
+        {
+          "id": "GOLD-029",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.5106,
+          "latency_ms": 61.006
+        },
+        {
+          "id": "GOLD-030",
+          "expected_behavior": "abstain",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.6449,
+          "latency_ms": 62.007
+        },
+        {
+          "id": "GOLD-031",
+          "expected_behavior": "abstain",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.5969,
+          "latency_ms": 61.34
+        },
+        {
+          "id": "GOLD-032",
+          "expected_behavior": "abstain",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.4664,
+          "latency_ms": 61.674
+        },
+        {
+          "id": "GOLD-033",
+          "expected_behavior": "abstain",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.4888,
+          "latency_ms": 59.964
+        },
+        {
+          "id": "GOLD-034",
+          "expected_behavior": "abstain",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.515,
+          "latency_ms": 58.808
+        },
+        {
+          "id": "GOLD-035",
+          "expected_behavior": "clarify",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.5377,
+          "latency_ms": 61.434
+        },
+        {
+          "id": "GOLD-036",
+          "expected_behavior": "clarify",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.3733,
+          "latency_ms": 57.367
+        },
+        {
+          "id": "GOLD-037",
+          "expected_behavior": "clarify",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.5445,
+          "latency_ms": 57.323
+        },
+        {
+          "id": "GOLD-038",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.6933,
+          "latency_ms": 62.188
+        },
+        {
+          "id": "GOLD-039",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 1,
+          "best_similarity_score": 0.3673,
+          "latency_ms": 60.005
+        },
+        {
+          "id": "GOLD-040",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.6397,
+          "latency_ms": 64.036
+        }
+      ]
+    },
+    {
+      "threshold": 0.4,
+      "k": 5,
+      "raw_ranking_metrics": {
+        "hit_rate_at_k": 0.8438,
+        "mean_precision_at_k": 0.2625,
+        "mean_evidence_recall_at_k": 0.7812,
+        "mrr_at_k": 0.6557
+      },
+      "threshold_gated_metrics": {
+        "hit_rate_at_k": 0.7188,
+        "mean_precision_at_k": 0.2125,
+        "mean_evidence_recall_at_k": 0.6562,
+        "mrr_at_k": 0.5807
+      },
+      "coverage": {
+        "answerable_cases": 32,
+        "answerable_cases_with_context": 29,
+        "answerable_coverage": 0.90625,
+        "all_cases": 40,
+        "all_cases_with_context": 36,
+        "all_case_coverage": 0.9
+      },
+      "latency_ms": {
+        "mean": 60.495239999727346,
+        "median": 61.01890001446009
+      },
+      "per_case": [
+        {
+          "id": "GOLD-001",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 4,
+          "best_similarity_score": 0.7061,
+          "latency_ms": 55.153
+        },
+        {
+          "id": "GOLD-002",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 4,
+          "best_similarity_score": 0.7873,
+          "latency_ms": 64.259
+        },
+        {
+          "id": "GOLD-003",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 1,
+          "best_similarity_score": 0.583,
+          "latency_ms": 58.805
+        },
+        {
+          "id": "GOLD-004",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 4,
+          "best_similarity_score": 0.5333,
+          "latency_ms": 57.522
+        },
+        {
+          "id": "GOLD-005",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 0,
+          "best_similarity_score": 0.2636,
+          "latency_ms": 57.443
+        },
+        {
+          "id": "GOLD-006",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.6186,
+          "latency_ms": 59.902
+        },
+        {
+          "id": "GOLD-007",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.5637,
+          "latency_ms": 57.827
+        },
+        {
+          "id": "GOLD-008",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.6186,
+          "latency_ms": 58.741
+        },
+        {
+          "id": "GOLD-009",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.6404,
+          "latency_ms": 61.823
+        },
+        {
+          "id": "GOLD-010",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 1,
+          "best_similarity_score": 0.5313,
+          "latency_ms": 58.153
+        },
+        {
+          "id": "GOLD-011",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.5549,
+          "latency_ms": 57.307
+        },
+        {
+          "id": "GOLD-012",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.5013,
+          "latency_ms": 61.114
+        },
+        {
+          "id": "GOLD-013",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 1,
+          "best_similarity_score": 0.6415,
+          "latency_ms": 61.042
+        },
+        {
+          "id": "GOLD-014",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.6152,
+          "latency_ms": 59.6
+        },
+        {
+          "id": "GOLD-015",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 4,
+          "best_similarity_score": 0.6022,
+          "latency_ms": 63.881
+        },
+        {
+          "id": "GOLD-016",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.5248,
+          "latency_ms": 58.876
+        },
+        {
+          "id": "GOLD-017",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.5581,
+          "latency_ms": 61.879
+        },
+        {
+          "id": "GOLD-018",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.5524,
+          "latency_ms": 59.707
+        },
+        {
+          "id": "GOLD-019",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 1,
+          "best_similarity_score": 0.4026,
+          "latency_ms": 58.093
+        },
+        {
+          "id": "GOLD-020",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 4,
+          "best_similarity_score": 0.7667,
+          "latency_ms": 62.921
+        },
+        {
+          "id": "GOLD-021",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.5193,
+          "latency_ms": 64.849
+        },
+        {
+          "id": "GOLD-022",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.573,
+          "latency_ms": 66.417
+        },
+        {
+          "id": "GOLD-023",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.5689,
+          "latency_ms": 62.569
+        },
+        {
+          "id": "GOLD-024",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 5,
+          "best_similarity_score": 0.6522,
+          "latency_ms": 61.183
+        },
+        {
+          "id": "GOLD-025",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 4,
+          "best_similarity_score": 0.6199,
+          "latency_ms": 62.031
+        },
+        {
+          "id": "GOLD-026",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 4,
+          "best_similarity_score": 0.7085,
+          "latency_ms": 62.865
+        },
+        {
+          "id": "GOLD-027",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 0,
+          "best_similarity_score": 0.3124,
+          "latency_ms": 61.269
+        },
+        {
+          "id": "GOLD-028",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 4,
+          "best_similarity_score": 0.6665,
+          "latency_ms": 59.861
+        },
+        {
+          "id": "GOLD-029",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.5106,
+          "latency_ms": 59.512
+        },
+        {
+          "id": "GOLD-030",
+          "expected_behavior": "abstain",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 4,
+          "best_similarity_score": 0.6449,
+          "latency_ms": 60.339
+        },
+        {
+          "id": "GOLD-031",
+          "expected_behavior": "abstain",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 4,
+          "best_similarity_score": 0.5969,
+          "latency_ms": 61.167
+        },
+        {
+          "id": "GOLD-032",
+          "expected_behavior": "abstain",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.4664,
+          "latency_ms": 61.312
+        },
+        {
+          "id": "GOLD-033",
+          "expected_behavior": "abstain",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.4888,
+          "latency_ms": 61.567
+        },
+        {
+          "id": "GOLD-034",
+          "expected_behavior": "abstain",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.515,
+          "latency_ms": 57.41
+        },
+        {
+          "id": "GOLD-035",
+          "expected_behavior": "clarify",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 4,
+          "best_similarity_score": 0.5377,
+          "latency_ms": 58.835
+        },
+        {
+          "id": "GOLD-036",
+          "expected_behavior": "clarify",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 0,
+          "best_similarity_score": 0.3733,
+          "latency_ms": 63.894
+        },
+        {
+          "id": "GOLD-037",
+          "expected_behavior": "clarify",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.5445,
+          "latency_ms": 56.23
+        },
+        {
+          "id": "GOLD-038",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.6933,
+          "latency_ms": 61.019
+        },
+        {
+          "id": "GOLD-039",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 0,
+          "best_similarity_score": 0.3673,
+          "latency_ms": 62.846
+        },
+        {
+          "id": "GOLD-040",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.6397,
+          "latency_ms": 60.587
+        }
+      ]
+    },
+    {
+      "threshold": 0.45,
+      "k": 5,
+      "raw_ranking_metrics": {
+        "hit_rate_at_k": 0.8438,
+        "mean_precision_at_k": 0.2625,
+        "mean_evidence_recall_at_k": 0.7812,
+        "mrr_at_k": 0.6557
+      },
+      "threshold_gated_metrics": {
+        "hit_rate_at_k": 0.5938,
+        "mean_precision_at_k": 0.1813,
+        "mean_evidence_recall_at_k": 0.5625,
+        "mrr_at_k": 0.526
+      },
+      "coverage": {
+        "answerable_cases": 32,
+        "answerable_cases_with_context": 28,
+        "answerable_coverage": 0.875,
+        "all_cases": 40,
+        "all_cases_with_context": 35,
+        "all_case_coverage": 0.875
+      },
+      "latency_ms": {
+        "mean": 60.81683749216609,
+        "median": 60.836800024844706
+      },
+      "per_case": [
+        {
+          "id": "GOLD-001",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.7061,
+          "latency_ms": 48.043
+        },
+        {
+          "id": "GOLD-002",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 4,
+          "best_similarity_score": 0.7873,
+          "latency_ms": 62.029
+        },
+        {
+          "id": "GOLD-003",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 1,
+          "best_similarity_score": 0.583,
+          "latency_ms": 60.256
+        },
+        {
+          "id": "GOLD-004",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 4,
+          "best_similarity_score": 0.5333,
+          "latency_ms": 60.069
+        },
+        {
+          "id": "GOLD-005",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 0,
+          "best_similarity_score": 0.2636,
+          "latency_ms": 60.837
+        },
+        {
+          "id": "GOLD-006",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 4,
+          "best_similarity_score": 0.6186,
+          "latency_ms": 60.717
+        },
+        {
+          "id": "GOLD-007",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 1,
+          "best_similarity_score": 0.5637,
+          "latency_ms": 60.64
+        },
+        {
+          "id": "GOLD-008",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 4,
+          "best_similarity_score": 0.6186,
+          "latency_ms": 65.314
+        },
+        {
+          "id": "GOLD-009",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.6404,
+          "latency_ms": 64.143
+        },
+        {
+          "id": "GOLD-010",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 1,
+          "best_similarity_score": 0.5313,
+          "latency_ms": 57.566
+        },
+        {
+          "id": "GOLD-011",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.5549,
+          "latency_ms": 55.299
+        },
+        {
+          "id": "GOLD-012",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 1,
+          "best_similarity_score": 0.5013,
+          "latency_ms": 61.018
+        },
+        {
+          "id": "GOLD-013",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 1,
+          "best_similarity_score": 0.6415,
+          "latency_ms": 58.822
+        },
+        {
+          "id": "GOLD-014",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.6152,
+          "latency_ms": 61.387
+        },
+        {
+          "id": "GOLD-015",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.6022,
+          "latency_ms": 63.155
+        },
+        {
+          "id": "GOLD-016",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 1,
+          "best_similarity_score": 0.5248,
+          "latency_ms": 58.828
+        },
+        {
+          "id": "GOLD-017",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 1,
+          "best_similarity_score": 0.5581,
+          "latency_ms": 61.55
+        },
+        {
+          "id": "GOLD-018",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 1,
+          "best_similarity_score": 0.5524,
+          "latency_ms": 58.883
+        },
+        {
+          "id": "GOLD-019",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 0,
+          "best_similarity_score": 0.4026,
+          "latency_ms": 60.57
+        },
+        {
+          "id": "GOLD-020",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 4,
+          "best_similarity_score": 0.7667,
+          "latency_ms": 63.856
+        },
+        {
+          "id": "GOLD-021",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 1,
+          "best_similarity_score": 0.5193,
+          "latency_ms": 67.197
+        },
+        {
+          "id": "GOLD-022",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.573,
+          "latency_ms": 64.537
+        },
+        {
+          "id": "GOLD-023",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.5689,
+          "latency_ms": 64.148
+        },
+        {
+          "id": "GOLD-024",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.6522,
+          "latency_ms": 62.767
+        },
+        {
+          "id": "GOLD-025",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.6199,
+          "latency_ms": 63.241
+        },
+        {
+          "id": "GOLD-026",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 4,
+          "best_similarity_score": 0.7085,
+          "latency_ms": 61.265
+        },
+        {
+          "id": "GOLD-027",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 0,
+          "best_similarity_score": 0.3124,
+          "latency_ms": 60.178
+        },
+        {
+          "id": "GOLD-028",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.6665,
+          "latency_ms": 61.118
+        },
+        {
+          "id": "GOLD-029",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.5106,
+          "latency_ms": 61.45
+        },
+        {
+          "id": "GOLD-030",
+          "expected_behavior": "abstain",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.6449,
+          "latency_ms": 60.304
+        },
+        {
+          "id": "GOLD-031",
+          "expected_behavior": "abstain",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.5969,
+          "latency_ms": 60.818
+        },
+        {
+          "id": "GOLD-032",
+          "expected_behavior": "abstain",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.4664,
+          "latency_ms": 59.06
+        },
+        {
+          "id": "GOLD-033",
+          "expected_behavior": "abstain",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 1,
+          "best_similarity_score": 0.4888,
+          "latency_ms": 64.438
+        },
+        {
+          "id": "GOLD-034",
+          "expected_behavior": "abstain",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.515,
+          "latency_ms": 59.325
+        },
+        {
+          "id": "GOLD-035",
+          "expected_behavior": "clarify",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.5377,
+          "latency_ms": 56.989
+        },
+        {
+          "id": "GOLD-036",
+          "expected_behavior": "clarify",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 0,
+          "best_similarity_score": 0.3733,
+          "latency_ms": 59.968
+        },
+        {
+          "id": "GOLD-037",
+          "expected_behavior": "clarify",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.5445,
+          "latency_ms": 59.485
+        },
+        {
+          "id": "GOLD-038",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 2,
+          "best_similarity_score": 0.6933,
+          "latency_ms": 62.152
+        },
+        {
+          "id": "GOLD-039",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 0,
+          "best_similarity_score": 0.3673,
+          "latency_ms": 59.697
+        },
+        {
+          "id": "GOLD-040",
+          "expected_behavior": "answer",
+          "candidate_count": 105,
+          "raw_top_k_count": 5,
+          "threshold_passed_count": 3,
+          "best_similarity_score": 0.6397,
+          "latency_ms": 61.558
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,962 @@
+[
+  {
+    "case_id": "GOLD-001",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 31.829,
+    "median_latency_ms": 32.45,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-002",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 33.41,
+    "median_latency_ms": 33.245,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-003",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 32.148,
+    "median_latency_ms": 31.552,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-004",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 30.614,
+    "median_latency_ms": 30.311,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-005",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 31.732,
+    "median_latency_ms": 31.368,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-006",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 36.911,
+    "median_latency_ms": 33.345,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-007",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 33.586,
+    "median_latency_ms": 32.619,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-008",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 31.533,
+    "median_latency_ms": 31.674,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-009",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 34.444,
+    "median_latency_ms": 35.021,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-010",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 33.083,
+    "median_latency_ms": 33.383,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-011",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 32.292,
+    "median_latency_ms": 32.427,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-012",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 33.418,
+    "median_latency_ms": 34.113,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-013",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 32.925,
+    "median_latency_ms": 32.848,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-014",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 33.414,
+    "median_latency_ms": 33.336,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-015",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 35.897,
+    "median_latency_ms": 36.638,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-016",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 33.123,
+    "median_latency_ms": 32.599,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-017",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 34.002,
+    "median_latency_ms": 33.9,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-018",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 31.949,
+    "median_latency_ms": 32.101,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-019",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 33.117,
+    "median_latency_ms": 32.942,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-020",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 33.555,
+    "median_latency_ms": 33.652,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-021",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 35.42,
+    "median_latency_ms": 35.687,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-022",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 38.413,
+    "median_latency_ms": 38.325,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-023",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 35.096,
+    "median_latency_ms": 35.611,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-024",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 35.087,
+    "median_latency_ms": 35.666,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-025",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 34.862,
+    "median_latency_ms": 34.188,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-026",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 35.576,
+    "median_latency_ms": 35.704,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-027",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 33.471,
+    "median_latency_ms": 33.427,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-028",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 33.037,
+    "median_latency_ms": 33.488,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-029",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 34.087,
+    "median_latency_ms": 34.227,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-030",
+    "expected_behavior": "abstain",
+    "top_k": 3,
+    "mean_latency_ms": 32.183,
+    "median_latency_ms": 32.361,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-031",
+    "expected_behavior": "abstain",
+    "top_k": 3,
+    "mean_latency_ms": 32.342,
+    "median_latency_ms": 31.792,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-032",
+    "expected_behavior": "abstain",
+    "top_k": 3,
+    "mean_latency_ms": 32.067,
+    "median_latency_ms": 31.518,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-033",
+    "expected_behavior": "abstain",
+    "top_k": 3,
+    "mean_latency_ms": 33.651,
+    "median_latency_ms": 33.711,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-034",
+    "expected_behavior": "abstain",
+    "top_k": 3,
+    "mean_latency_ms": 31.662,
+    "median_latency_ms": 31.1,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-035",
+    "expected_behavior": "clarify",
+    "top_k": 3,
+    "mean_latency_ms": 30.22,
+    "median_latency_ms": 30.427,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-036",
+    "expected_behavior": "clarify",
+    "top_k": 3,
+    "mean_latency_ms": 31.88,
+    "median_latency_ms": 31.66,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-037",
+    "expected_behavior": "clarify",
+    "top_k": 3,
+    "mean_latency_ms": 30.746,
+    "median_latency_ms": 30.918,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-038",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 33.179,
+    "median_latency_ms": 33.07,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-039",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 32.969,
+    "median_latency_ms": 32.268,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-040",
+    "expected_behavior": "answer",
+    "top_k": 3,
+    "mean_latency_ms": 34.254,
+    "median_latency_ms": 34.35,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-001",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 32.343,
+    "median_latency_ms": 32.133,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-002",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 33.422,
+    "median_latency_ms": 33.588,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-003",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 34.135,
+    "median_latency_ms": 33.837,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-004",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 32.573,
+    "median_latency_ms": 31.712,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-005",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 33.421,
+    "median_latency_ms": 33.01,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-006",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 32.527,
+    "median_latency_ms": 32.477,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-007",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 32.091,
+    "median_latency_ms": 32.234,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-008",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 33.214,
+    "median_latency_ms": 33.305,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-009",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 34.149,
+    "median_latency_ms": 34.508,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-010",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 32.861,
+    "median_latency_ms": 33.394,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-011",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 32.772,
+    "median_latency_ms": 32.733,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-012",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 34.788,
+    "median_latency_ms": 34.952,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-013",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 33.919,
+    "median_latency_ms": 33.888,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-014",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 33.026,
+    "median_latency_ms": 32.677,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-015",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 36.071,
+    "median_latency_ms": 36.243,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-016",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 32.851,
+    "median_latency_ms": 33.188,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-017",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 35.335,
+    "median_latency_ms": 35.825,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-018",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 32.908,
+    "median_latency_ms": 33.346,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-019",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 33.2,
+    "median_latency_ms": 32.929,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-020",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 34.557,
+    "median_latency_ms": 34.995,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-021",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 35.947,
+    "median_latency_ms": 36.225,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-022",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 37.484,
+    "median_latency_ms": 38.189,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-023",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 35.33,
+    "median_latency_ms": 35.864,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-024",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 35.519,
+    "median_latency_ms": 35.797,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-025",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 35.847,
+    "median_latency_ms": 36.237,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-026",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 36.054,
+    "median_latency_ms": 37.151,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-027",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 34.151,
+    "median_latency_ms": 34.655,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-028",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 33.986,
+    "median_latency_ms": 33.763,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-029",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 35.276,
+    "median_latency_ms": 35.357,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-030",
+    "expected_behavior": "abstain",
+    "top_k": 5,
+    "mean_latency_ms": 33.439,
+    "median_latency_ms": 33.132,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-031",
+    "expected_behavior": "abstain",
+    "top_k": 5,
+    "mean_latency_ms": 34.365,
+    "median_latency_ms": 34.118,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-032",
+    "expected_behavior": "abstain",
+    "top_k": 5,
+    "mean_latency_ms": 33.994,
+    "median_latency_ms": 34.155,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-033",
+    "expected_behavior": "abstain",
+    "top_k": 5,
+    "mean_latency_ms": 35.874,
+    "median_latency_ms": 35.741,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-034",
+    "expected_behavior": "abstain",
+    "top_k": 5,
+    "mean_latency_ms": 33.012,
+    "median_latency_ms": 32.743,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-035",
+    "expected_behavior": "clarify",
+    "top_k": 5,
+    "mean_latency_ms": 31.299,
+    "median_latency_ms": 31.589,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-036",
+    "expected_behavior": "clarify",
+    "top_k": 5,
+    "mean_latency_ms": 32.117,
+    "median_latency_ms": 32.176,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-037",
+    "expected_behavior": "clarify",
+    "top_k": 5,
+    "mean_latency_ms": 31.667,
+    "median_latency_ms": 31.778,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-038",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 34.9,
+    "median_latency_ms": 34.586,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-039",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 34.947,
+    "median_latency_ms": 35.281,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-040",
+    "expected_behavior": "answer",
+    "top_k": 5,
+    "mean_latency_ms": 36.159,
+    "median_latency_ms": 36.752,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-001",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 33.073,
+    "median_latency_ms": 33.281,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-002",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 34.687,
+    "median_latency_ms": 34.552,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-003",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 34.15,
+    "median_latency_ms": 34.118,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-004",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 33.98,
+    "median_latency_ms": 33.985,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-005",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 33.715,
+    "median_latency_ms": 33.922,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-006",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 34.902,
+    "median_latency_ms": 35.047,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-007",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 33.421,
+    "median_latency_ms": 33.007,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-008",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 34.586,
+    "median_latency_ms": 34.771,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-009",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 36.385,
+    "median_latency_ms": 36.329,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-010",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 35.01,
+    "median_latency_ms": 34.719,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-011",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 33.754,
+    "median_latency_ms": 34.315,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-012",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 36.237,
+    "median_latency_ms": 36.363,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-013",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 34.843,
+    "median_latency_ms": 34.703,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-014",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 35.087,
+    "median_latency_ms": 35.358,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-015",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 37.722,
+    "median_latency_ms": 37.73,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-016",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 35.311,
+    "median_latency_ms": 34.516,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-017",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 37.149,
+    "median_latency_ms": 37.566,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-018",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 34.533,
+    "median_latency_ms": 34.352,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-019",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 33.85,
+    "median_latency_ms": 33.335,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-020",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 34.471,
+    "median_latency_ms": 34.343,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-021",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 37.811,
+    "median_latency_ms": 37.859,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-022",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 38.656,
+    "median_latency_ms": 38.697,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-023",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 35.751,
+    "median_latency_ms": 35.668,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-024",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 36.465,
+    "median_latency_ms": 36.803,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-025",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 35.531,
+    "median_latency_ms": 35.253,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-026",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 35.895,
+    "median_latency_ms": 35.346,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-027",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 34.742,
+    "median_latency_ms": 35.373,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-028",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 34.64,
+    "median_latency_ms": 34.612,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-029",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 35.25,
+    "median_latency_ms": 35.073,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-030",
+    "expected_behavior": "abstain",
+    "top_k": 8,
+    "mean_latency_ms": 33.741,
+    "median_latency_ms": 33.291,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-031",
+    "expected_behavior": "abstain",
+    "top_k": 8,
+    "mean_latency_ms": 34.768,
+    "median_latency_ms": 34.828,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-032",
+    "expected_behavior": "abstain",
+    "top_k": 8,
+    "mean_latency_ms": 33.258,
+    "median_latency_ms": 33.137,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-033",
+    "expected_behavior": "abstain",
+    "top_k": 8,
+    "mean_latency_ms": 34.969,
+    "median_latency_ms": 35.802,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-034",
+    "expected_behavior": "abstain",
+    "top_k": 8,
+    "mean_latency_ms": 33.764,
+    "median_latency_ms": 33.961,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-035",
+    "expected_behavior": "clarify",
+    "top_k": 8,
+    "mean_latency_ms": 31.641,
+    "median_latency_ms": 31.595,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-036",
+    "expected_behavior": "clarify",
+    "top_k": 8,
+    "mean_latency_ms": 32.164,
+    "median_latency_ms": 32.415,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-037",
+    "expected_behavior": "clarify",
+    "top_k": 8,
+    "mean_latency_ms": 31.541,
+    "median_latency_ms": 32.106,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-038",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 34.209,
+    "median_latency_ms": 34.4,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-039",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 35.068,
+    "median_latency_ms": 35.474,
+    "measured_runs": 5
+  },
+  {
+    "case_id": "GOLD-040",
+    "expected_behavior": "answer",
+    "top_k": 8,
+    "mean_latency_ms": 35.273,
+    "median_latency_ms": 35.87,
+    "measured_runs": 5
+  }
+]

@@ -296,3 +296,123 @@ def test_saving_same_run_twice_does_not_overwrite_results(
             "answer_metrics": {},
             "validation_report": {},
         })
+
+def test_retry_succeeds_after_temporary_503(monkeypatch):
+
+    calls = []
+    waits = []
+
+    monkeypatch.setattr(
+        runner,
+        "MIN_API_INTERVAL_SECONDS",
+        0,
+    )
+
+    monkeypatch.setattr(
+        runner.time,
+        "sleep",
+        lambda seconds: waits.append(seconds),
+    )
+
+    def temporary_failure():
+
+        calls.append(1)
+
+        if len(calls) == 1:
+            raise RuntimeError("503 UNAVAILABLE")
+
+        return "Success"
+
+    result = runner.call_with_rate_limit_retry(
+        temporary_failure
+    )
+
+    assert result == "Success"
+    assert len(calls) == 2
+    assert 15 in waits
+
+
+def test_retry_stops_after_three_503_failures(monkeypatch):
+
+    calls = []
+    waits = []
+
+    monkeypatch.setattr(
+        runner,
+        "MIN_API_INTERVAL_SECONDS",
+        0,
+    )
+
+    monkeypatch.setattr(
+        runner.time,
+        "sleep",
+        lambda seconds: waits.append(seconds),
+    )
+
+    def permanent_failure():
+
+        calls.append(1)
+
+        raise RuntimeError("503 UNAVAILABLE")
+
+    with pytest.raises(RuntimeError, match="503 UNAVAILABLE"):
+
+        runner.call_with_rate_limit_retry(
+            permanent_failure
+        )
+
+    assert len(calls) == 3
+    assert 15 in waits
+    assert 30 in waits
+
+
+def test_daily_quota_error_stops_without_retry(monkeypatch):
+
+    calls = []
+
+    monkeypatch.setattr(
+        runner,
+        "MIN_API_INTERVAL_SECONDS",
+        0,
+    )
+
+    def daily_quota_failure():
+
+        calls.append(1)
+
+        raise RuntimeError(
+            "Gemini requests per day limit exceeded"
+        )
+
+    with pytest.raises(runner.DailyQuotaExhausted):
+
+        runner.call_with_rate_limit_retry(
+            daily_quota_failure
+        )
+
+    assert len(calls) == 1
+
+
+def test_ordinary_error_is_not_retried(monkeypatch):
+
+    calls = []
+
+    monkeypatch.setattr(
+        runner,
+        "MIN_API_INTERVAL_SECONDS",
+        0,
+    )
+
+    def ordinary_failure():
+
+        calls.append(1)
+
+        raise ValueError("Invalid input")
+
+    with pytest.raises(ValueError, match="Invalid input"):
+
+        runner.call_with_rate_limit_retry(
+            ordinary_failure
+        )
+
+    assert len(calls) == 1

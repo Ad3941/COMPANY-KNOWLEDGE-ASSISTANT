@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "run_id": "c3672301-b909-4ef3-979e-734801f0fbaa",
+    "execution_date": "2026-12-23T09:40:36.759497+00:00",
+    "dataset_name": "Company Knowledge Assistant RAG Golden Dataset",
+    "dataset_version": "1.0",
+    "dataset_validation": {
+      "valid": true,
+      "total_cases": 40,
+      "category_counts": {
+        "ambiguous": 3,
+        "contextual": 6,
+        "multi_chunk": 6,
+        "multi_document": 5,
+        "numerical": 4,
+        "paraphrased": 3,
+        "simple_factual": 8,
+        "unanswerable": 5
+      },
+      "behaviour_counts": {
+        "abstain": 5,
+        "answer": 32,
+        "clarify": 3
+      },
+      "evidence_entries": 45
+    },
+    "git_commit": "367da36ee5e9857438d4c57d48e37dec09d4ccc6",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "llm_model": "gemini-3.5-flash-lite",
+    "top_k": 8,
+    "similarity_threshold": 0.4,
+    "search_limit": 113,
+    "allowed_document_ids": [
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "metrics": {
+    "total_cases": 40,
+    "quality_evaluated_cases": 40,
+    "evaluation_coverage": 1.0,
+    "infrastructure_failure_count": 0,
+    "overall_passed": 28,
+    "overall_failed": 12,
+    "overall_pass_rate": 0.7,
+    "answerable_cases": 32,
+    "abstain_cases": 5,
+    "clarify_cases": 3,
+    "abstention_accuracy": 0.8,
+    "clarification_accuracy": 0.3333,
+    "citation_pass_rate": 0.975,
+    "hallucination_rate": 0.0,
+    "judge_success_count": 40,
+    "judge_error_count": 0,
+    "generation_failure_count": 0,
+    "evaluation_failure_count": 0,
+    "judge_average_scores": {
+      "correctness": 0.7975,
+      "relevance": 0.895,
+      "faithfulness": 0.975,
+      "hallucination": 0.0
+    },
+    "mean_generation_latency_seconds": null,
+    "mean_evaluation_latency_seconds": 8.9762
+  }
+}

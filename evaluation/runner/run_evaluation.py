@@ -58,8 +58,9 @@ EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 class DailyQuotaExhausted(Exception):
     pass
 
-last_api_call_time = 0.0
+_last_api_call_time = 0.0
 MIN_API_INTERVAL_SECONDS = 4.5
+
 
 def call_with_rate_limit_retry(function, *args):
 
@@ -101,28 +102,49 @@ def call_with_rate_limit_retry(function, *args):
                 or "resource_exhausted" in message
             )
 
-            if not rate_limit or attempt == 2:
+            service_unavailable = (
+                "503" in message
+                or "unavailable" in message
+                or "service unavailable" in message
+            )
+
+            if not (rate_limit or service_unavailable):
                 raise
 
-            match = re.search(
-                r"try again in ([0-9.]+)s",
-                message,
-            )
+            if attempt == 2:
+                raise
 
-            wait_seconds = (
-                float(match.group(1)) + 2
-                if match
-                else 10 * (attempt + 1)
-            )
+            if service_unavailable:
+
+                wait_seconds = 15 * (attempt + 1)
+                error_type = "Gemini service unavailable"
+
+            else:
+
+                match = re.search(
+                    r"try again in ([0-9.]+)s",
+                    message,
+                )
+
+                wait_seconds = (
+                    float(match.group(1)) + 2
+                    if match
+                    else 10 * (attempt + 1)
+                )
+
+                error_type = "Gemini rate limit"
 
             wait_seconds = min(wait_seconds, 60)
 
             print(
-                f"Temporary Gemini rate limit. "
+                f"{error_type}. "
                 f"Retrying in {wait_seconds:.1f} seconds."
             )
 
             time.sleep(wait_seconds)
+
+    raise RuntimeError("Gemini retry attempts exhausted.")
+
 
 
 def build_skipped_answer_result(case):
@@ -195,6 +217,49 @@ def get_run_results_dir(metadata):
 
     return RESULTS_ROOT / metadata["run_id"]
 
+
+
+
+def calculate_latency_metrics(
+    total_execution_seconds,
+    retrieval_results,
+    answer_results,
+    total_cases,
+):
+    retrieval_seconds = sum(
+        result.get("retrieval_latency_seconds", 0.0) or 0.0
+        for result in retrieval_results
+    )
+    generation_seconds = sum(
+        result.get("generation_latency_seconds", 0.0) or 0.0
+        for result in retrieval_results
+    )
+    evaluation_seconds = sum(
+        result.get("evaluation_latency_seconds", 0.0) or 0.0
+        for result in answer_results
+    )
+
+    measured_phase_seconds = (
+        retrieval_seconds + generation_seconds + evaluation_seconds
+    )
+
+    return {
+        "total_execution_seconds": round(total_execution_seconds, 4),
+        "average_seconds_per_case": round(
+            total_execution_seconds / total_cases, 4
+        ) if total_cases else 0.0,
+        "retrieval_time_seconds": round(retrieval_seconds, 4),
+        "generation_time_seconds": round(generation_seconds, 4),
+        "evaluation_time_seconds": round(evaluation_seconds, 4),
+        "other_overhead_seconds": round(
+            max(0.0, total_execution_seconds - measured_phase_seconds), 4
+        ),
+        "total_cases": total_cases,
+        "timing_scope": (
+            "Wall-clock time for dataset validation, all case processing, "
+            "and metric calculation; excludes result-file saving."
+        ),
+    }
 
 # --------------------------------------------------
 # RETRIEVAL EVALUATION
@@ -652,6 +717,8 @@ def calculate_answer_metrics(answer_results):
 
 def run_evaluation():
 
+    run_start_time = time.perf_counter()
+
     print("=" * 60)
     print("RAG DATASET VALIDATION")
     print("=" * 60)
@@ -753,6 +820,22 @@ def run_evaluation():
         answer_results
     )
 
+    total_execution_seconds = time.perf_counter() - run_start_time
+    latency_metrics = calculate_latency_metrics(
+        total_execution_seconds=total_execution_seconds,
+        retrieval_results=retrieval_results,
+        answer_results=answer_results,
+        total_cases=len(test_cases),
+    )
+
+    print("\n" + "=" * 60)
+    print("EVALUATION LATENCY")
+    print("=" * 60)
+    for metric_name, metric_value in latency_metrics.items():
+        if metric_name != "timing_scope":
+            print(f"{metric_name}: {metric_value}")
+    print(f"Timing scope: {latency_metrics['timing_scope']}")
+
     return {
         "metadata": metadata,
         "validation_report": validation_report,
@@ -760,6 +843,7 @@ def run_evaluation():
         "answer_results": answer_results,
         "retrieval_metrics": retrieval_metrics,
         "answer_metrics": answer_metrics,
+        "latency_metrics": latency_metrics,
     }
 
 
@@ -782,6 +866,7 @@ def save_results(evaluation):
     answer_results = evaluation["answer_results"]
     retrieval_metrics = evaluation["retrieval_metrics"]
     answer_metrics = evaluation["answer_metrics"]
+    latency_metrics = evaluation["latency_metrics"]
     validation_report = evaluation["validation_report"]
 
     # DATASET VALIDATION JSON
@@ -1019,7 +1104,20 @@ def save_results(evaluation):
             {
                 "metadata": metadata,
                 "metrics": answer_metrics,
+                "latency": latency_metrics,
             },
+            file,
+            indent=2,
+            ensure_ascii=False,
+        )
+
+    # EVALUATION LATENCY JSON
+
+    latency_json = results_dir / "evaluation_latency.json"
+
+    with open(latency_json, "w", encoding="utf-8") as file:
+        json.dump(
+            latency_metrics,
             file,
             indent=2,
             ensure_ascii=False,
@@ -1036,6 +1134,52 @@ def save_results(evaluation):
             indent=2,
             ensure_ascii=False,
         )
+
+    # MARKDOWN EVALUATION REPORT
+
+    markdown_report = results_dir / "evaluation_run_report.md"
+
+    report_lines = [
+        "# RAG Evaluation Run Report",
+        "",
+        f"- Run ID: `{metadata['run_id']}`",
+        f"- Execution date: {metadata['execution_date']}",
+        f"- Dataset: {metadata.get('dataset_name')}",
+        f"- Dataset cases: {latency_metrics['total_cases']}",
+        "",
+        "## Evaluation Latency",
+        "",
+        f"- Total execution time: {latency_metrics['total_execution_seconds']} seconds",
+        f"- Average time per case: {latency_metrics['average_seconds_per_case']} seconds",
+        f"- Total retrieval time: {latency_metrics['retrieval_time_seconds']} seconds",
+        f"- Total generation time: {latency_metrics['generation_time_seconds']} seconds",
+        f"- Total answer evaluation time: {latency_metrics['evaluation_time_seconds']} seconds",
+        f"- Other overhead: {latency_metrics['other_overhead_seconds']} seconds",
+        "",
+        f"> Timing scope: {latency_metrics['timing_scope']}",
+        "",
+        "## Retrieval Metrics",
+        "",
+        f"- Hit Rate@{TOP_K}: {retrieval_metrics['hit_rate_at_k']}",
+        f"- Precision@{TOP_K}: {retrieval_metrics['mean_precision_at_k']}",
+        f"- Evidence Recall@{TOP_K}: {retrieval_metrics['mean_evidence_recall_at_k']}",
+        f"- MRR@{TOP_K}: {retrieval_metrics['mrr_at_k']}",
+        "",
+        "## Answer Metrics",
+        "",
+        f"- Overall pass rate: {answer_metrics['overall_pass_rate']}",
+        f"- Evaluation coverage: {answer_metrics['evaluation_coverage']}",
+        f"- Abstention accuracy: {answer_metrics['abstention_accuracy']}",
+        f"- Clarification accuracy: {answer_metrics['clarification_accuracy']}",
+        f"- Citation pass rate: {answer_metrics['citation_pass_rate']}",
+        f"- Hallucination rate: {answer_metrics['hallucination_rate']}",
+        "",
+    ]
+
+    markdown_report.write_text(
+        "\n".join(report_lines),
+        encoding="utf-8",
+    )
 
     # SUMMARY
 
@@ -1149,6 +1293,8 @@ def save_results(evaluation):
         answer_json,
         answer_csv,
         answer_metrics_json,
+        latency_json,
+        markdown_report,
         metadata_path,
     ):
 

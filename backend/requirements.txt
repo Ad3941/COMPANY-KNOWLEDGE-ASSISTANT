@@ -1,7 +1,8 @@
+
 fastapi
 uvicorn[standard]
 python-multipart
-groq
+google-genai
 faiss-cpu
 pymupdf
 python-docx
